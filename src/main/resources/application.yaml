@@ -10,3 +10,7 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+
+jwt:
+  secret: c2FyYWZyOTdnb29kY29va2luZ3NlY3JldGtleTIwMjZlbGJ1ZW5yZWNldGFyaW8=
+  expiration: 86400000
