@@ -7,8 +7,8 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     // Comprobar si el email ya existe antes del registro (evita error 500 y permite devolver 409 Conflict)
-    boolean existsByEmail(String email);
+    boolean existsByEmailIgnoreCase(String email);
 
     // Buscar al usuario por email para comprobar credenciales durante el login
-    Optional<User> findByEmail(String email);
+    Optional<User> findByEmailIgnoreCase(String email);
 }
