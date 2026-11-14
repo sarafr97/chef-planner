@@ -11,7 +11,7 @@ public interface RecipeIngredientRepository extends JpaRepository<RecipeIngredie
     List<RecipeIngredient> findByRecipeId(Long recipeId);
 
     // Comprobar si un ingrediente está siendo usado por alguna receta antes de permitir su borrado
-    //boolean existsByIngredientId(Long ingredientId);
+    boolean existsByIngredientId(Long ingredientId);
 
     // Borrado manual de ingredientes de una receta al actualizarla (si no se delega en el cascade)
     void deleteByRecipeId(Long recipeId);

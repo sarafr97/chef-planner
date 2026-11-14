@@ -13,6 +13,9 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
     // Evitar duplicados al crear ingrediente nuevo
     boolean existsByNameIgnoreCase(String name);
 
-    // Buscar coincidencia exacta por nombre
-    Optional<Ingredient> findByNameIgnoreCase(String name);
+    // Listado completo ordenado (cuando ?q no viene o está vacío)
+    List<Ingredient> findAllByOrderByNameAsc();
+
+    //Comprueba duplicados excluyendo el propio ID (para el PUT)
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }
