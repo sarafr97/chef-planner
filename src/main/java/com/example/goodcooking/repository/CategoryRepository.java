@@ -11,4 +11,7 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     // Comprobar duplicidad de nombre al dar de alta una categoría
     boolean existsByNameIgnoreCase(String name);
+
+    //Comprobar duplicidad del nombre al modificar una categoría cuando tiene diferente id
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
 }
