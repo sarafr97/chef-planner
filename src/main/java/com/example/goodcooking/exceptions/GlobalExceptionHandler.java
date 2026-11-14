@@ -64,6 +64,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problemDetail;
     }
 
+    // Para recursos duplicados o cuando existen entidades (409 Conflict)
+    @ExceptionHandler(ConflictException.class)
+    public ProblemDetail handleConflict(ConflictException ex) {
+        ProblemDetail problemDetail = buildProblemDetail(HttpStatus.CONFLICT);
+        problemDetail.setTitle("Conflicto en la operación");
+        problemDetail.setDetail(ex.getMessage());
+        return problemDetail;
+    }
+
     private ProblemDetail createProblemDetail(HttpStatus status){
         ProblemDetail problemDetail = ProblemDetail.forStatus(status);
         problemDetail.setProperty("timestamp", Instant.now());
