@@ -1,9 +1,17 @@
 package com.example.goodcooking.services;
 
+import com.example.goodcooking.dtos.request.category.CategoryRequest;
+import com.example.goodcooking.dtos.response.category.CategoryResponse;
+import com.example.goodcooking.exceptions.ConflictException;
+import com.example.goodcooking.exceptions.ResourceNotFoundException;
 import com.example.goodcooking.mapper.CategoryMapper;
+import com.example.goodcooking.model.Category;
 import com.example.goodcooking.repository.CategoryRepository;
+import com.example.goodcooking.repository.RecipeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +36,7 @@ public class CategoryService {
         }
 
         Category category = this.categoryMapper.toCategoryEntity(categoryRequest);
+        category.setName(cleanName);
         Category newCategory = this.categoryRepository.save(category);
 
         return this.categoryMapper.toCategoryResponse(newCategory);
