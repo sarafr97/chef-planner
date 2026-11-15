@@ -23,5 +23,7 @@ public interface MealPlanRecipeRepository extends JpaRepository<MealPlanRecipe, 
             "WHERE mpr.mealPlan.id = :mealPlanId " +
             "GROUP BY ri.ingredient.id, ri.ingredient.name, ri.unit " +
             "ORDER BY ri.ingredient.name ASC")
+    //Creamos un molde (projection) porque la consulta devuelve columnas calculadas en vez de una entidad entera.
+    //Para definirlo creamos una interfaz con los getters de cada columna
     List<ShoppingListItemProjection> calculateShoppingList(@Param("mealPlanId") Long mealPlanId);
 }

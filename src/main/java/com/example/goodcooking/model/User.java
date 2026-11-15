@@ -78,5 +78,5 @@ public class User implements UserDetails {
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
     }
-    
+
 }

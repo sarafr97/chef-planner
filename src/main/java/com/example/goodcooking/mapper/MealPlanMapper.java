@@ -1,10 +1,15 @@
 package com.example.goodcooking.mapper;
 
+import com.example.goodcooking.dtos.request.mealPlan.EntryRequest;
 import com.example.goodcooking.dtos.response.mealPlan.EntryResponse;
 import com.example.goodcooking.dtos.response.mealPlan.MealPlanResponse;
 import com.example.goodcooking.model.MealPlan;
 import com.example.goodcooking.model.MealPlanRecipe;
+import com.example.goodcooking.model.Recipe;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface MealPlanMapper {
