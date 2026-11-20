@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Table(name = "meal_plan_recipes")
@@ -20,13 +22,15 @@ public class MealPlanRecipe {
     private Long id;
 
     //Relación N:1 con MealPlan
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "meal_plan_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private MealPlan mealPlan;
 
     //Relación N:1 con Recipes
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "recipe_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Recipe recipe;
 
     @Enumerated(EnumType.STRING)

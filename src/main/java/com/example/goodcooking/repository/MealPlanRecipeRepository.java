@@ -12,6 +12,9 @@ public interface MealPlanRecipeRepository extends JpaRepository<MealPlanRecipe, 
     // Cargar todas las recetas asignadas a una semana determinada
     List<MealPlanRecipe> findByMealPlanId(Long mealPlanId);
 
+    //Cuando se borra una receta se borra de todos los planificadores semanales
+    void deleteByRecipeId(Long recipeId);
+
     // Consulta agrupada para calcular la lista de la compra sumando cantidades por ingrediente y unidad
     @Query("SELECT ri.ingredient.id AS ingredientId, " +
             "ri.ingredient.name AS ingredientName, " +
