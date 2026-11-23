@@ -13,7 +13,9 @@ import com.example.goodcooking.repository.MealPlanRecipeRepository;
 import com.example.goodcooking.repository.MealPlanRepository;
 import com.example.goodcooking.repository.RecipeRepository;
 import com.example.goodcooking.repository.ShoppingListItemProjection;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
@@ -21,6 +23,8 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
+@RequiredArgsConstructor
 public class MealPlanService {
     private final MealPlanRepository mealPlanRepository;
     private final MealPlanRecipeRepository mealPlanRecipeRepository;

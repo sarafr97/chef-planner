@@ -5,8 +5,12 @@ import com.example.goodcooking.exceptions.ResourceNotFoundException;
 import com.example.goodcooking.mapper.UserMapper;
 import com.example.goodcooking.model.User;
 import com.example.goodcooking.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
 
+@Service
+@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
