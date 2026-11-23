@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>goodcooking</artifactId>
+	<artifactId>chef-planner</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<name>chef-planner</name>
 	<description/>
 	<url/>
 	<licenses>

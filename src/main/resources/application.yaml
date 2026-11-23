@@ -1,10 +1,9 @@
 spring:
   application:
-    name: goodcooking
+    name: chef-planner
+  config:
+    import: optional:file:./src/main/resources/application-local.yaml
   datasource:
-    url:
-    username:
-    password:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -12,5 +11,5 @@ spring:
     show-sql: true
 
 jwt:
-  secret: c2FyYWZyOTdnb29kY29va2luZ3NlY3JldGtleTIwMjZlbGJ1ZW5yZWNldGFyaW8=
+  secret: ${JWT_SECRET:c2FyYWZyOTdnb29kY29va2luZ3NlY3JldGtleTIwMjZlbGJ1ZW5yZWNldGFyaW8=}
   expiration: 86400000
