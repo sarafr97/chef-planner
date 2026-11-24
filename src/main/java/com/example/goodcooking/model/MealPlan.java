@@ -6,13 +6,15 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "meal_plan")
+@Table(name = "meal_plans")
 @Getter @Setter
 @AllArgsConstructor @NoArgsConstructor
 public class MealPlan {
@@ -22,8 +24,9 @@ public class MealPlan {
     private Long id;
 
     //Relación N:1 con User
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 
     @Column(name = "week_start", nullable = false)
