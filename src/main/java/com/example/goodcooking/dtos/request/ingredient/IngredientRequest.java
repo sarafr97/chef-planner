@@ -14,7 +14,6 @@ public record IngredientRequest(
         String name,
 
         @Schema(description = "Unidad de medida habitual por defecto", example = "G")
-        @NotNull(message = "La unidad por defecto es obligatoria")
         Unit defaultUnit
 ) {
 }

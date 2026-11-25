@@ -1,7 +1,10 @@
 package com.example.goodcooking.exceptions;
 
 import org.jspecify.annotations.Nullable;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -70,6 +73,33 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problemDetail = createProblemDetail(HttpStatus.CONFLICT);
         problemDetail.setTitle("Conflicto en la operación");
         problemDetail.setDetail(ex.getMessage());
+        return problemDetail;
+    }
+
+    // Login con email o contraseña incorrectos (401)
+    @ExceptionHandler(BadCredentialsException.class)
+    public ProblemDetail handleBadCredentials(BadCredentialsException ex) {
+        ProblemDetail problemDetail = createProblemDetail(HttpStatus.UNAUTHORIZED);
+        problemDetail.setTitle("Credenciales incorrectas");
+        problemDetail.setDetail("El email o la contraseña no son correctos");
+        return problemDetail;
+    }
+
+    // Login de una cuenta bloqueada (403)
+    @ExceptionHandler(DisabledException.class)
+    public ProblemDetail handleDisabled(DisabledException ex) {
+        ProblemDetail problemDetail = createProblemDetail(HttpStatus.FORBIDDEN);
+        problemDetail.setTitle("Cuenta bloqueada");
+        problemDetail.setDetail("Tu cuenta está bloqueada. Contacta con un administrador");
+        return problemDetail;
+    }
+
+    // Red de seguridad: si dos peticiones intentan crear lo mismo a la vez y salta una restricción única (409)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
+        ProblemDetail problemDetail = createProblemDetail(HttpStatus.CONFLICT);
+        problemDetail.setTitle("Conflicto en la operación");
+        problemDetail.setDetail("La operación choca con datos que ya existen o que están en uso");
         return problemDetail;
     }
 

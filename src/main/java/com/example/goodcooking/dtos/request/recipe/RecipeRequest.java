@@ -34,7 +34,6 @@ public record RecipeRequest(
         Integer servings,
 
         @Schema(description = "Nivel de dificultad", example = "MEDIUM")
-        @NotNull(message = "La dificultad es obligatoria")
         Difficulty difficulty,
 
         @Schema(description = "Identificador de la categoría asociada", example = "2")

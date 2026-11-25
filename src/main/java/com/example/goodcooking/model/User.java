@@ -74,7 +74,7 @@ public class User implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return active;
     }
 
     @PrePersist
@@ -82,5 +82,6 @@ public class User implements UserDetails {
         this.createdAt = LocalDateTime.now();
         if (this.role == null) this.role = Role.USER;
     }
+
 
 }
