@@ -59,7 +59,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // Recursos estáticos (por si metes el frontend en resources/static)
-                        .requestMatchers("/", "/*.html", "/assets/**", "/js/**", "/css/**", "/favicon.ico").permitAll()
+                        .requestMatchers("/", "/*.html", "/assets/**", "/js/**", "/css/**", "/img/**", "/fonts/**", "/favicon.ico").permitAll()
 
                         // Rutas públicas (Auth, Swagger y lectura pública de catálogo)
                         .requestMatchers("/api/auth/**").permitAll()
