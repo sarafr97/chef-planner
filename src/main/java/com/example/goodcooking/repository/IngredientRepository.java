@@ -18,4 +18,7 @@ public interface IngredientRepository extends JpaRepository<Ingredient, Long> {
 
     //Comprueba duplicados excluyendo el propio ID (para el PUT)
     boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
+
+    //Para buscar los ingredientes por nombre al añadir una receta
+    Optional<Ingredient> findByNameIgnoreCase(String name);
 }

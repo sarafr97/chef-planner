@@ -8,6 +8,7 @@ import com.example.goodcooking.exceptions.ResourceNotFoundException;
 import com.example.goodcooking.mapper.RecipeMapper;
 import com.example.goodcooking.model.*;
 import com.example.goodcooking.model.enums.Role;
+import com.example.goodcooking.model.enums.Unit;
 import com.example.goodcooking.repository.CategoryRepository;
 import com.example.goodcooking.repository.IngredientRepository;
 import com.example.goodcooking.repository.MealPlanRecipeRepository;
@@ -19,6 +20,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -76,9 +78,10 @@ public class RecipeService {
     }
 
     //POST /api/recipes (crea una receta)
-    private static final long MAX_IMAGE_SIZE = 1024 * 1024; // 1 MB
+    private static final long MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10 MB
     private static final Set<String> ALLOWED_IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
 
+    @Transactional
     public RecipeDetailResponse createRecipe(RecipeRequest request, MultipartFile image) {
         validateUniqueIngredients(request.ingredients());
 
@@ -107,6 +110,7 @@ public class RecipeService {
     }
 
     //PUT /api/recipes/{id} (editar una receta)
+    @Transactional
     public RecipeDetailResponse updateRecipe(Long id, RecipeRequest recipeRequest, MultipartFile image) {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Receta", id));
@@ -128,7 +132,7 @@ public class RecipeService {
         // Gestión de la imagen
         if (image != null && !image.isEmpty()) {
             applyImage(recipe, image);
-        } else if (recipeRequest.removeImage()) {
+        } else if (Boolean.TRUE.equals(recipeRequest.removeImage())) {
             recipe.setImageData(null);
             recipe.setImageContentType(null);
         }
@@ -142,6 +146,7 @@ public class RecipeService {
     }
 
     //DELETE api/recipes/{id} (borra una receta)
+    @Transactional
     public void deleteRecipe(Long id) {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Receta", id));
@@ -157,10 +162,11 @@ public class RecipeService {
 
     //Para evitar ingredientes repetidos
     private void validateUniqueIngredients(List<RecipeIngredientRequest> ingredients) {
-        Set<Long> seenIds = new HashSet<>();
+        Set<String> seenNames = new HashSet<>();
         for (RecipeIngredientRequest item : ingredients) {
-            if (!seenIds.add(item.ingredientId())) {
-                throw new IllegalArgumentException("No se puede repetir el mismo ingrediente en la receta (id: " + item.ingredientId() + ")");
+            String normalized = item.ingredientName().trim().toLowerCase();
+            if (!seenNames.add(normalized)) {
+                throw new IllegalArgumentException("No se puede repetir el mismo ingrediente en la receta: " + item.ingredientName().trim());
             }
         }
     }
@@ -185,8 +191,7 @@ public class RecipeService {
     //Convierte cada línea del JSON ({ ingredientId, quantity, unit }) en una entidad real RecipeIngredient enlazada tanto a la receta como al ingrediente del catálogo
     private void attachIngredients(Recipe recipe, List<RecipeIngredientRequest> ingredientRequests) {
         for (RecipeIngredientRequest itemReq : ingredientRequests) {
-            Ingredient ingredient = ingredientRepository.findById(itemReq.ingredientId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Ingrediente", itemReq.ingredientId()));
+            Ingredient ingredient = findOrCreateIngredient(itemReq.ingredientName(), itemReq.unit());
 
             RecipeIngredient ri = new RecipeIngredient();
             ri.setRecipe(recipe);
@@ -208,5 +213,19 @@ public class RecipeService {
         if (!isAuthor && !isAdmin) {
             throw new AccessDeniedException("No tienes permiso para modificar o eliminar esta receta");
         }
+    }
+
+    // Busca el ingrediente por nombre (ignorando mayúsculas) o lo crea al vuelo si es nuevo
+    private Ingredient findOrCreateIngredient(String rawName, Unit unit) {
+        String cleanName = rawName.trim();
+        String normalizedName = cleanName.substring(0, 1).toUpperCase() + cleanName.substring(1);
+
+        return ingredientRepository.findByNameIgnoreCase(normalizedName)
+                .orElseGet(() -> {
+                    Ingredient newIngredient = new Ingredient();
+                    newIngredient.setName(normalizedName);
+                    newIngredient.setDefaultUnit(unit);
+                    return ingredientRepository.save(newIngredient);
+                });
     }
 }

@@ -41,7 +41,7 @@ public record RecipeRequest(
         Long categoryId,
 
         @Schema(description = "Indica si se debe borrar la imagen existente al editar", example = "false")
-        boolean removeImage,
+        Boolean removeImage,
 
         @Schema(description = "Listado de ingredientes necesarios con sus proporciones")
         @NotEmpty(message = "La receta debe incluir al menos un ingrediente")

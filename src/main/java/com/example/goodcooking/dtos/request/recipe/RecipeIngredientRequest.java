@@ -2,17 +2,16 @@ package com.example.goodcooking.dtos.request.recipe;
 
 import com.example.goodcooking.model.enums.Unit;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
 @Schema(description = "Línea de ingrediente asociada a una receta")
 public record RecipeIngredientRequest(
-        @Schema(description = "Identificador del ingrediente base del catálogo", example = "5")
-        @NotNull(message = "El ID del ingrediente es obligatorio")
-        Long ingredientId,
+        @Schema(description = "Nombre del ingrediente", example = "Aguacate")
+        @NotBlank(message = "El nombre del ingrediente es obligatorio")
+        @Size(max = 100, message = "El nombre no puede superar los 100 caracteres")
+        String ingredientName,
 
         @Schema(description = "Cantidad requerida para la preparación", example = "500.00")
         @NotNull(message = "La cantidad es obligatoria")

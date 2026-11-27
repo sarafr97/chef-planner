@@ -15,7 +15,7 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
     @Query("""
     SELECT r FROM Recipe r
     WHERE (:categoryId IS NULL OR r.category.id = :categoryId)
-      AND (:search IS NULL OR LOWER(r.title) LIKE LOWER(CONCAT('%', :search, '%')))
+      AND (:search IS NULL OR LOWER(r.title) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')))
     """)
     Page<Recipe> searchRecipes(
             @Param("categoryId") Long categoryId,
