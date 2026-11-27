@@ -1,0 +1,123 @@
+/*Declaramos la fuente personalizada */
+@font-face {
+    font-family: 'MiFuenteRecetas'; /* El nombre que tú quieras darle */
+    src: url('../fonts/fuente_recetas2.otf') format('opentype'); /* Ajusta el nombre del archivo exacto */
+    font-weight: normal;
+    font-style: normal;
+}
+
+.body{
+    background-color: #F5F2ED;
+    min-height: 100vh; /* OBLIGA al fondo a cubrir como mínimo toda la pantalla */
+    font-family: 'MiFuenteRecetas';
+}
+
+.titulo{
+    color: #332312;
+}
+
+span.badge.etiqueta-categoria{
+    background-color: #736558 !important;
+    color: #E8E2DC !important;
+}
+
+/* Cambiamos de color la barra de navegación */
+.navbar-estilo{
+    background-color: #736558;
+    color: #E8E2DC;
+}
+
+/* Cambiamos el color del texto de la barra de navegación*/
+.navbar-estilo .nav-link,
+.navbar-estilo .navbar-brand {
+    color: #E8E2DC !important;
+}
+
+/*Formato de botones*/
+.btn, .buscador{
+    background-color: #FFFFFC;
+    border-color: #332312;
+    color: #332312;
+
+    /*Modificamos el tamaño de la letra*/
+    font-size: 1rem;       
+    padding: 6px 14px;     /* Reduce el relleno interno para que no se vea tosco */
+    line-height: 1.2;      /* Ajusta la altura de línea */
+    font-weight: 500;      /* Mismo grosor que tus enlaces .cat-link */
+}
+
+.btn-card {
+    background-color: #FFFFFC;
+    border-color: #736558;
+    color: #736558;
+
+    font-size: 0.9rem;       
+    padding: 6px 14px;     
+    line-height: 1.2;      
+    font-weight: 500;      
+}
+
+.btn-card:hover {
+    background-color: #736558;
+    border-color: #FFFFFC;
+    color: #FFFFFC;
+
+    font-size: 0.9rem;       
+    padding: 6px 14px;     
+    line-height: 1.2;      
+    font-weight: 500;
+}
+
+.btn-login{
+    margin-right: 40px;
+}
+
+.card{
+    background-color: #FFFFFC;
+    border-color: #332312;
+    color: #332312;
+    padding: 20px;
+}
+
+/*Estilo de la segunda barra de navegación*/
+/* Enlaces de las categorías */
+a.cat-link {
+    color: #736558 !important; 
+    text-decoration: none !important; /* Elimina el subrayado */
+    transition: color 0.2s ease-in-out; /* Hace que el cambio de color sea suave */
+    font-weight: 500; /* Grosor de letra normal tirando a cuerpo */
+    display: inline-block; /*Para que funcione el padding*/
+    padding: 20px 50px;
+}
+
+/* Efecto al pasar el cursor por encima (Hover) */
+a.cat-link:hover {
+    color: #544637 !important; /* Se vuelve negro oscuro al pasar el ratón */
+    font-weight: 700; /* ¡Aquí ocurre la magia! Se pone en negrita */
+}
+
+/* Opcional: Estilo para la categoría que esté seleccionada (Activa) */
+a.cat-link.active {
+    color: #544637 !important;
+    font-weight: 700;
+}
+
+/*Formato de los mensajes de error y de éxito*/
+.mensaje-error{
+    color: #7D3320 !important;
+    font-weight: bold;
+}
+
+.mensaje-exito{
+    color: #56735B !important;
+    font-weight: bold;
+}
+
+/* Hace que la opción vacía del <select> tenga el mismo aspecto gris que un placeholder */
+select.buscador:has(option[value=""]:checked) {
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+select.buscador option {
+    color: #332312;
+}
