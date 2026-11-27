@@ -39,6 +39,19 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.badRequest().body(detail);
     }
 
+    // Excepción para cuando Jackson no puede leer/deserializar el JSON recibido
+    @Override
+    protected @Nullable ResponseEntity<Object> handleHttpMessageNotReadable(
+            org.springframework.http.converter.HttpMessageNotReadableException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
+        ex.printStackTrace();
+        ProblemDetail detail = createProblemDetail(HttpStatus.BAD_REQUEST);
+        detail.setTitle("Error leyendo el JSON");
+        detail.setDetail(ex.getMostSpecificCause().getMessage());
+        return ResponseEntity.badRequest().body(detail);
+    }
 
     //Para manejar los errores cuando no se encuentra una entidad
     @ExceptionHandler(ResourceNotFoundException.class)
