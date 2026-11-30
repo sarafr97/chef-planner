@@ -5,6 +5,8 @@ import com.example.goodcooking.dtos.response.recipe.RecipeDetailResponse;
 import com.example.goodcooking.dtos.response.recipe.RecipeSummaryResponse;
 import com.example.goodcooking.model.Recipe;
 import com.example.goodcooking.services.RecipeService;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Encoding;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -57,6 +59,12 @@ public class RecipeController {
     //multipart/form-data divide la petición del formulario en partes ("recipe" y "image")
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+            content = @Content(
+                    mediaType = MediaType.MULTIPART_FORM_DATA_VALUE,
+                    encoding = @Encoding(name = "recipe", contentType = MediaType.APPLICATION_JSON_VALUE)
+            )
+    )
     public RecipeDetailResponse createRecipe(
             @Valid @RequestPart("recipe") RecipeRequest recipeRequest,
             @RequestPart(value = "image", required = false) MultipartFile image) {
@@ -65,6 +73,12 @@ public class RecipeController {
 
     @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.OK)
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+            content = @Content(
+                    mediaType = MediaType.MULTIPART_FORM_DATA_VALUE,
+                    encoding = @Encoding(name = "recipe", contentType = MediaType.APPLICATION_JSON_VALUE)
+            )
+    )
     public RecipeDetailResponse updateRecipe(
             @PathVariable Long id,
             @Valid @RequestPart("recipe") RecipeRequest recipeRequest,
