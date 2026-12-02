@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("categoryId")) {
         selectedCategoryId = urlParams.get("categoryId");
-    }
+    }entonce
     if (urlParams.get("q")) {
         searchQuery = urlParams.get("q");
         if (searchInput) searchInput.value = searchQuery;
