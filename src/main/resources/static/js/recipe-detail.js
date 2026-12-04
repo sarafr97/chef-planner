@@ -49,30 +49,19 @@ async function loadRecipeDetail() {
         document.title = `${receta.title} - Good cooking`;
 
         const imgUrl = receta.hasImage ? `/api/recipes/${receta.id}/image` : "img/plato.png";
-        const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || receta.difficulty;
-        const authorName = receta.author?.name || receta.authorName || "Anónimo";
-        const authorId = receta.author?.id ?? receta.authorId;
-        const categoryName = receta.category?.name || receta.categoryName || "Sin categoría";
+        const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || "Sin indicar";
 
-        // Comprobamos si el usuario logueado es el dueño de la receta o ADMIN
         const currentUser = getCurrentUser();
-        const canManage =
-            currentUser && (currentUser.id === receta.authorId || currentUser.role === "ADMIN");
+        const canManage = currentUser && (currentUser.id === receta.author.id || isAdmin());
 
-        const ingredientsHtml =
-            receta.ingredients && receta.ingredients.length > 0
-                ? receta.ingredients
-                    .map((ing) => {
-                        const unitText = UNIT_LABELS[ing.unit] || ing.unit || "";
-                        return `
+        const ingredientsHtml = receta.ingredients
+            .map((ing) => `
               <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-bottom" style="border-color: #736558 !important;">
-                <span> ▹ ${escapeHtml(ing.ingredientName || ing.name)}</span>
-                <span class="fw-bold">${escapeHtml(String(ing.quantity))} ${escapeHtml(unitText)}</span>
+                <span> ▹ ${escapeHtml(ing.name)}</span>
+                <span class="fw-bold">${ing.quantity} ${UNIT_LABELS[ing.unit]}</span>
               </li>
-            `;
-                    })
-                    .join("")
-                : `<li class="list-group-item bg-transparent text-muted">No se han especificado ingredientes.</li>`;
+            `)
+            .join("");
 
         container.innerHTML = `
       <!-- CONTENEDOR DE LA IMAGEN -->
@@ -88,7 +77,7 @@ async function loadRecipeDetail() {
       <div class="col-lg-8">
         <div class="carta-receta">
           <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
-            <span class="badge etiqueta-categoria">${escapeHtml(categoryName)}</span>
+            <span class="badge etiqueta-categoria">${escapeHtml(receta.category.name)}</span>
             ${
             canManage
                 ? `
@@ -104,7 +93,7 @@ async function loadRecipeDetail() {
           <h1 class="display-5 fw-bold mb-3 titulo">${escapeHtml(receta.title)}</h1>
 
           <p class="text-muted mb-4">
-            Subido por: <strong>${escapeHtml(authorName)}</strong>
+            Subido por: <strong>${escapeHtml(receta.author.name)}</strong>
           </p>
 
           <div class="d-flex flex-wrap gap-4 pb-2 mb-4" style="max-width: fit-content;">
@@ -118,11 +107,7 @@ async function loadRecipeDetail() {
               Dificultad: ${escapeHtml(difficultyText)}
             </span>
 
-            ${
-            receta.servings
-                ? `<span>Raciones: ${receta.servings}</span>`
-                : ""
-        }
+            <span>Raciones: ${receta.servings}</span>
           </div>
 
           <h4 class="mt-4 mb-3 fw-bold titulo">Sobre este plato</h4>
@@ -141,7 +126,7 @@ async function loadRecipeDetail() {
 
           <h4 class="mb-3 fw-bold titulo">Pasos de preparación</h4>
           <p style="white-space: pre-line; line-height: 1.8; color: #332312;">
-            ${escapeHtml(receta.steps || "No hay instrucciones disponibles.")}
+            ${escapeHtml(receta.steps)}
           </p>
         </div>
       </div>
@@ -169,7 +154,7 @@ async function loadRecipeDetail() {
     } catch (err) {
         container.innerHTML = `
       <div class="col-12 text-center">
-        <div class="mensaje-error mb-3">${escapeHtml(err.message || "La receta solicitada no existe.")}</div>
+        <div class="mensaje-error mb-3">${escapeHtml(err.message)}</div>
         <a href="index.html" class="btn">Volver al inicio</a>
       </div>
     `;

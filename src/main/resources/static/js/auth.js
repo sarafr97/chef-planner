@@ -2,15 +2,7 @@
 
 function saveSession(authResponse) {
     localStorage.setItem("gc_token", authResponse.token);
-    localStorage.setItem(
-        "gc_user",
-        JSON.stringify({
-            id: authResponse.id,
-            name: authResponse.name,
-            email: authResponse.email,
-            role: authResponse.role,
-        })
-    );
+    localStorage.setItem("gc_user", JSON.stringify(authResponse.user));
 }
 
 function getCurrentUser() {
@@ -65,17 +57,6 @@ function renderAuthNav() {
               Planificador semanal
             </a>
           </li>
-          ${
-            isAdmin()
-                ? `
-            <li>
-              <a class="dropdown-item py-2 fw-semibold" href="admin.html" style="color: #332312;">
-                Administración
-              </a>
-            </li>
-          `
-                : ""
-        }
           <li><hr class="dropdown-divider"></li>
           <li>
             <button class="dropdown-item py-2 fw-bold" type="button" onclick="logout()">

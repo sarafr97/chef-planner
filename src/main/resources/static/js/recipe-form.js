@@ -96,23 +96,24 @@ async function loadRecipeForEdit(id) {
     try {
         const receta = await apiRequest(`/recipes/${id}`);
 
-        // Comprobamos que el usuario logueado es el propietario o ADMIN
-        const currentUser = getCurrentUser();
-        if (currentUser && receta.authorId !== currentUser.id && currentUser.role !== "ADMIN") {
-            sessionStorage.setItem("gc_flash_success", "No tienes permiso para editar esta receta.");
+        // Comprobamos que el usuario logueado es el autor (author.id) o ADMIN.
+        // Es solo para la interfaz: el backend lo vuelve a comprobar y respondería 403.
+        if (receta.author.id !== getCurrentUser().id && !isAdmin()) {
+            sessionStorage.setItem("gc_flash_error", "No tienes permiso para editar esta receta.");
             window.location.href = "my-recipes.html";
             return;
         }
 
         document.title = `Editar: ${receta.title} - Good cooking`;
         document.getElementById("form-page-title").textContent = "Editar receta";
-        document.getElementById("title").value = receta.title || "";
-        document.getElementById("categoryId").value = receta.category?.id || receta.categoryId || "";
-        document.getElementById("preparationTime").value = receta.preparationTime || "";
-        document.getElementById("servings").value = receta.servings || 2;
+        document.getElementById("title").value = receta.title;
+        document.getElementById("categoryId").value = receta.category.id;
+        document.getElementById("preparationTime").value = receta.preparationTime;
+        document.getElementById("servings").value = receta.servings;
+        // difficulty y description son opcionales en el backend: pueden llegar null
         document.getElementById("difficulty").value = receta.difficulty || "MEDIUM";
         document.getElementById("description").value = receta.description || "";
-        document.getElementById("steps").value = receta.steps || "";
+        document.getElementById("steps").value = receta.steps;
 
         document.getElementById("image-label").textContent = "Cambiar imagen (opcional)";
         document.getElementById("image-help").classList.remove("d-none");
@@ -127,19 +128,10 @@ async function loadRecipeForEdit(id) {
         const contenedor = document.getElementById("contenedor-ingredientes");
         contenedor.innerHTML = "";
 
-        if (receta.ingredients && receta.ingredients.length > 0) {
-            receta.ingredients.forEach((ing) => {
-                addIngredientRow(
-                    ing.ingredientName || ing.name || "",
-                    ing.quantity || "",
-                    ing.unit || ""
-                );
-            });
-        } else {
-            addIngredientRow();
-        }
+        // RecipeIngredientResponse: { ingredientId, name, quantity, unit }
+        receta.ingredients.forEach((ing) => addIngredientRow(ing.name, ing.quantity, ing.unit));
     } catch (err) {
-        showFormAlert(err.message || "La receta no existe o no tienes permiso para editarla.");
+        showFormAlert(err.message);
     }
 }
 
@@ -197,7 +189,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.querySelectorAll("#contenedor-ingredientes .fila-ingrediente").forEach((row) => {
             const ingredientName = row.querySelector(".ing-name").value.trim();
             const quantity = Number(row.querySelector(".ing-quantity").value);
-            const unit = row.querySelector(".ing-unit").value.trim();
+            const unit = row.querySelector(".ing-unit").value;
 
             if (ingredientName && quantity > 0 && unit) {
                 ingredients.push({
@@ -232,12 +224,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
         const imageInput = document.getElementById("imageFile");
-        if (imageInput && imageInput.files && imageInput.files.length > 0) {
+        if (imageInput.files.length > 0) {
             formData.append("image", imageInput.files[0]);
         }
 
         const submitBtn = document.getElementById("submit-btn");
-        if (submitBtn) submitBtn.disabled = true;
+        submitBtn.disabled = true;
 
         try {
             const endpoint = editingRecipeId ? `/recipes/${editingRecipeId}` : "/recipes";
@@ -254,8 +246,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             );
             window.location.href = `recipe-detail.html?id=${savedRecipe.id}`;
         } catch (err) {
-            showFormAlert(err.message || "Error al guardar la receta.");
-            if (submitBtn) submitBtn.disabled = false;
+            showFormAlert(err.message);
+            submitBtn.disabled = false;
         }
     });
 });

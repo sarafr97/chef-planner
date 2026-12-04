@@ -52,7 +52,7 @@ function renderMyRecipes() {
 
     const filtered = allMyRecipes.filter((receta) => {
         const matchesCat =
-            !selectedCategoryId || String(receta.categoryId) === String(selectedCategoryId);
+            !selectedCategoryId || String(receta.category.id) === selectedCategoryId;
         const matchesSearch =
             !searchQuery || receta.title.toLowerCase().includes(searchQuery.toLowerCase());
         return matchesCat && matchesSearch;
@@ -72,7 +72,7 @@ function renderMyRecipes() {
             const desc = receta.description || "";
             const shortDesc = desc.length > 60 ? desc.substring(0, 60) + "..." : desc;
             const imgUrl = receta.hasImage ? `/api/recipes/${receta.id}/image` : "img/plato.png";
-            const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || receta.difficulty;
+            const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || "Sin indicar";
 
             return `
         <div class="col-md-6 col-lg-4 mb-4" id="recipe-card-${receta.id}">
@@ -146,7 +146,7 @@ async function deleteRecipe(id) {
         renderMyRecipes();
         showAlert("Receta eliminada correctamente.", "success");
     } catch (err) {
-        showAlert(err.message || "Error al eliminar la receta.", "error");
+        showAlert(err.message, "error");
     }
 }
 
@@ -177,6 +177,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (flashMsg) {
         showAlert(flashMsg, "success");
         sessionStorage.removeItem("gc_flash_success");
+    }
+
+    const flashError = sessionStorage.getItem("gc_flash_error");
+    if (flashError) {
+        showAlert(flashError, "error");
+        sessionStorage.removeItem("gc_flash_error");
     }
 
     const searchForm = document.getElementById("my-search-form");

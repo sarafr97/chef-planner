@@ -57,11 +57,11 @@ async function loadRecipes() {
     const endpoint = queryString ? `/recipes?${queryString}` : "/recipes";
 
     try {
+        // GET /api/recipes devuelve un Page de Spring: las recetas van en "content"
         const pageData = await apiRequest(endpoint);
-        // Soporta tanto respuesta paginada (pageData.content) como lista directa
-        const recipes = pageData.content || pageData;
+        const recipes = pageData.content;
 
-        if (!recipes || recipes.length === 0) {
+        if (recipes.length === 0) {
             grid.innerHTML = `
         <div class="col-12 text-center">
           <p class="text-muted">No hay recetas disponibles todavía.</p>
@@ -76,8 +76,8 @@ async function loadRecipes() {
                 const shortDesc = desc.length > 60 ? desc.substring(0, 60) + "..." : desc;
                 // Si tiene imagen en BD usamos tu endpoint dedicado; si no, tu imagen por defecto
                 const imgUrl = receta.hasImage ? `/api/recipes/${receta.id}/image` : "img/plato.png";
-                const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || receta.difficulty;
-                const authorName = receta.authorName || receta.userName || "Anónimo";
+                // difficulty es opcional en RecipeRequest, por eso puede llegar null
+                const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || "Sin indicar";
 
                 return `
           <div class="col-md-6 col-lg-4 mb-4">
@@ -119,7 +119,7 @@ async function loadRecipes() {
               </div>
 
               <div class="card-footer bg-transparent text-muted small text-end py-2">
-                Subido por: ${escapeHtml(authorName)}
+                Subido por: ${escapeHtml(receta.authorName)}
               </div>
             </div>
           </div>
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("categoryId")) {
         selectedCategoryId = urlParams.get("categoryId");
-    }entonce
+    }
     if (urlParams.get("q")) {
         searchQuery = urlParams.get("q");
         if (searchInput) searchInput.value = searchQuery;

@@ -19,11 +19,11 @@ async function apiRequest(endpoint, options = {}) {
         headers,
     });
 
-    if (response.status === 401) {
+    if (response.status === 401 && token) {
         localStorage.removeItem("gc_token");
         localStorage.removeItem("gc_user");
         window.location.href = "login.html";
-        return;
+        throw new Error("Tu sesión ha caducado. Vuelve a iniciar sesión.");
     }
 
     if (response.status === 204) {
@@ -36,9 +36,14 @@ async function apiRequest(endpoint, options = {}) {
         : await response.text();
 
     if (!response.ok) {
-        const message =
-            (typeof data === "object" && (data.detail || data.message)) ||
-            `Error ${response.status}`;
+        let message = `Error ${response.status}`;
+        if (typeof data === "object") {
+            if (data.errores) {
+                message = Object.values(data.errores).join(" ");
+            } else {
+                message = data.detail || data.title || message;
+            }
+        }
         throw new Error(message);
     }
 

@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 saveSession(authResponse);
                 window.location.href = "index.html";
             } catch (err) {
-                showError(err.message || "El correo o la contraseña son incorrectos.");
+                showError(err.message);
             }
         });
     }
@@ -67,8 +67,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            if (password.length < 6) {
-                showError("La contraseña debe tener al menos 6 caracteres.");
+            // Mismo mínimo que @Size(min = 8) en UserRegisterRequest
+            if (password.length < 8) {
+                showError("La contraseña debe tener al menos 8 caracteres.");
                 return;
             }
 
@@ -78,16 +79,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     body: JSON.stringify({ name, email, password }),
                 });
 
-                if (authResponse && authResponse.token) {
-                    saveSession(authResponse);
-                    sessionStorage.setItem("gc_flash_success", "¡Registro completado con éxito!");
-                    window.location.href = "index.html";
-                } else {
-                    sessionStorage.setItem("gc_flash_success", "¡Registro completado con éxito!");
-                    window.location.href = "login.html";
-                }
+                saveSession(authResponse);
+                sessionStorage.setItem("gc_flash_success", "¡Registro completado con éxito!");
+                window.location.href = "index.html";
             } catch (err) {
-                showError(err.message || "No se pudo completar el registro.");
+                showError(err.message);
             }
         });
     }
