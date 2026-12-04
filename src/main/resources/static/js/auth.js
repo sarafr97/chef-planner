@@ -42,19 +42,22 @@ function renderAuthNav() {
         <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="background-color: #FFFFFC;">
           <li>
             <a class="dropdown-item py-2 fw-semibold" href="recipe-form.html" style="color: #332312;">
-              <img src="img/mas.png" alt="Crear" class="me-2" style="width: 15px; height: 15px;">
               Nueva receta
             </a>
           </li>
           <li>
             <a class="dropdown-item py-2 fw-semibold" href="my-recipes.html" style="color: #332312;">
-              <img src="img/mis_recetas.png" alt="Recetas" class="me-2" style="width: 15px; height: 15px;">
               Mis recetas
             </a>
           </li>
           <li>
             <a class="dropdown-item py-2 fw-semibold" href="meal-planner.html" style="color: #332312;">
               Planificador semanal
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item py-2 fw-semibold" href="shopping-list.html" style="color: #332312;">
+              Lista de la compra
             </a>
           </li>
           <li><hr class="dropdown-divider"></li>

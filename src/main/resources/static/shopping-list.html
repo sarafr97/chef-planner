@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de la compra - Chef Planner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="body">
+
+<div class="container">
+    <nav class="navbar navbar-expand-md mt-4 rounded-2 navbar-estilo">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Chef Planner</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end gap-3" id="navbarNav">
+                <div id="auth-nav-container"></div>
+
+                <form class="d-flex" role="search" id="nav-search-form">
+                    <input class="form-control me-2 buscador" type="search" id="nav-search-input" placeholder="Buscar recetas..." aria-label="Search">
+                    <button class="btn" type="submit">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<div class="container my-5" style="max-width: 760px;">
+    <!-- Cabecera: título + volver al planificador  -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <h1 class="m-0 titulo">Lista de la compra</h1>
+        <div class="d-flex gap-2">
+            <a href="meal-planner.html" class="btn" id="planner-link">Volver al planificador</a>
+        </div>
+    </div>
+
+    <!-- Navegación entre semanas (misma idea que en el planificador) -->
+    <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 mb-3">
+        <button type="button" class="btn" id="prev-week-btn">&lsaquo; Semana anterior</button>
+        <button type="button" class="btn" id="current-week-btn">Esta semana</button>
+        <button type="button" class="btn" id="next-week-btn">Semana siguiente &rsaquo;</button>
+    </div>
+    <h2 class="h5 text-center mb-4 titulo" id="week-label"></h2>
+
+    <div id="alert-container"></div>
+
+    <!-- Contador de comprados + botón para desmarcar todo -->
+    <div class="d-flex justify-content-between align-items-center mb-2" id="list-toolbar">
+        <span class="text-muted small" id="bought-counter"></span>
+        <button type="button" class="btn btn-card btn-sm" id="uncheck-all-btn">Desmarcar todo</button>
+    </div>
+
+    <!-- La lista la rellena shopping-list.js -->
+    <ul class="list-group lista-compra" id="shopping-list">
+        <li class="text-center text-muted mt-4 list-unstyled">Cargando lista...</li>
+    </ul>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/planner-utils.js"></script>
+<script src="js/shopping-list.js"></script>
+</body>
+</html>
