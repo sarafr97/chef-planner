@@ -1,5 +1,6 @@
 let selectedCategoryId = "";
 let searchQuery = "";
+let currentPage = 0;      // página actual del catálogo (el backend empieza en 0)
 let currentRecipes = []; // recetas visibles, para saber el título al pulsar "+"
 
 const DIFFICULTY_LABELS = {
@@ -39,6 +40,7 @@ async function loadCategories() {
             link.classList.add("active");
 
             selectedCategoryId = link.dataset.categoryId;
+            currentPage = 0; // un filtro nuevo empieza siempre en la primera página
             loadRecipes();
         });
     } catch (err) {
@@ -53,18 +55,18 @@ async function loadRecipes() {
     const params = new URLSearchParams();
     if (selectedCategoryId) params.append("categoryId", selectedCategoryId);
     if (searchQuery) params.append("q", searchQuery);
-
-    const queryString = params.toString();
-    const endpoint = queryString ? `/recipes?${queryString}` : "/recipes";
+    params.append("page", currentPage);
 
     try {
-        // GET /api/recipes devuelve un Page de Spring: las recetas van en "content"
-        const pageData = await apiRequest(endpoint);
+        // GET /api/recipes devuelve { content: [...], page: { number, totalPages, ... } }
+        const pageData = await apiRequest(`/recipes?${params}`);
         const recipes = pageData.content;
         currentRecipes = recipes;
 
         // El botón "+" solo se muestra con sesión iniciada (el planificador es privado)
         const canPlan = isAuthenticated();
+
+        renderPagination(pageData.page);
 
         if (recipes.length === 0) {
             grid.innerHTML = `
@@ -143,7 +145,28 @@ async function loadRecipes() {
         <div class="mensaje-error">${escapeHtml(err.message)}</div>
       </div>
     `;
+        document.getElementById("pagination").innerHTML = "";
     }
+}
+
+// Botones Anterior / Siguiente. pageInfo = { number, totalPages } (number empieza en 0)
+function renderPagination(pageInfo) {
+    const pagination = document.getElementById("pagination");
+
+    // Con una sola página (o ninguna) no hace falta paginación
+    if (pageInfo.totalPages <= 1) {
+        pagination.innerHTML = "";
+        return;
+    }
+
+    const isFirst = pageInfo.number === 0;
+    const isLast = pageInfo.number >= pageInfo.totalPages - 1;
+
+    pagination.innerHTML = `
+        <button type="button" class="btn" data-page="${pageInfo.number - 1}" ${isFirst ? "disabled" : ""}>&lsaquo; Anterior</button>
+        <span class="text-muted">Página ${pageInfo.number + 1} de ${pageInfo.totalPages}</span>
+        <button type="button" class="btn" data-page="${pageInfo.number + 1}" ${isLast ? "disabled" : ""}>Siguiente &rsaquo;</button>
+    `;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -164,6 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault();
             searchQuery = searchInput.value.trim();
+            currentPage = 0; // una búsqueda nueva empieza siempre en la primera página
             loadRecipes();
         });
     }
@@ -184,6 +208,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const recipeId = Number(planBtn.dataset.recipeId);
         const receta = currentRecipes.find((r) => r.id === recipeId);
         openPlanModal(recipeId, receta.title); // función de plan-modal.js
+    });
+
+    // Cambio de página: carga la nueva página y vuelve arriba para ver las recetas desde el principio
+    document.getElementById("pagination").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-page]");
+        if (!btn) return;
+        currentPage = Number(btn.dataset.page);
+        loadRecipes();
+        window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     loadCategories();
