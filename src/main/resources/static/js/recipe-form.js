@@ -1,5 +1,9 @@
 let editingRecipeId = null;
 
+// Ingredientes que ya existen en la BD: nombre en minúsculas → unidad por defecto.
+// Sirve para sugerirlos al escribir y para proponer su unidad.
+let knownIngredients = new Map();
+
 const UNIT_OPTIONS = [
     { value: "UNIT", label: "Unidades (ud)" },
     { value: "G", label: "Gramos (g)" },
@@ -19,6 +23,43 @@ function showFormAlert(message, type = "error") {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// Rellena el <datalist> con los ingredientes del catálogo (GET /api/ingredients).
+// El navegador los sugiere al escribir en cualquier input que tenga list="ingredients-list"
+async function loadIngredientSuggestions() {
+    try {
+        const ingredients = await apiRequest("/ingredients");
+        const datalist = document.getElementById("ingredients-list");
+        datalist.innerHTML = ingredients
+            .map((ing) => `<option value="${escapeHtml(ing.name)}"></option>`)
+            .join("");
+        ingredients.forEach((ing) => knownIngredients.set(ing.name.toLowerCase(), ing.defaultUnit));
+    } catch (err) {
+        // Sin sugerencias el formulario sigue funcionando: solo se avisa en consola
+        console.error("Error cargando ingredientes:", err);
+    }
+}
+
+// Las sugerencias solo se conectan al input (atributo list) cuando hay al menos
+// MIN_CHARS_SUGGESTIONS letras escritas; así no aparece la lista entera al pinchar
+const MIN_CHARS_SUGGESTIONS = 2;
+
+function toggleSuggestions(input) {
+    if (input.value.trim().length >= MIN_CHARS_SUGGESTIONS) {
+        input.setAttribute("list", "ingredients-list");
+    } else {
+        input.removeAttribute("list");
+    }
+}
+
+// Si el nombre escrito es un ingrediente conocido y la fila aún no tiene unidad,
+// se propone su unidad por defecto
+function suggestUnit(row) {
+    const name = row.querySelector(".ing-name").value.trim().toLowerCase();
+    const unitSelect = row.querySelector(".ing-unit");
+    const defaultUnit = knownIngredients.get(name);
+    if (defaultUnit && !unitSelect.value) unitSelect.value = defaultUnit;
+}
+
 // Crea o clona una fila de ingrediente y actualiza los botones de borrar
 function addIngredientRow(name = "", quantity = "", unit = "") {
     const contenedor = document.getElementById("contenedor-ingredientes");
@@ -32,7 +73,7 @@ function addIngredientRow(name = "", quantity = "", unit = "") {
 
     nuevaFila.innerHTML = `
     <div class="col-md-5">
-      <input type="text" class="form-control buscador ing-name" placeholder="Ej: Harina de trigo" required value="${escapeHtml(name)}">
+      <input type="text" class="form-control buscador ing-name" autocomplete="off" placeholder="Ej: Harina de trigo" required value="${escapeHtml(name)}">
     </div>
     <div class="col-md-3">
       <input type="number" step="any" min="0.01" class="form-control buscador ing-quantity" placeholder="Ej: 200" required value="${escapeHtml(String(quantity))}">
@@ -104,7 +145,7 @@ async function loadRecipeForEdit(id) {
             return;
         }
 
-        document.title = `Editar: ${receta.title} - Good cooking`;
+        document.title = `Editar: ${receta.title} - Chef Planner`;
         document.getElementById("form-page-title").textContent = "Editar receta";
         document.getElementById("title").value = receta.title;
         document.getElementById("categoryId").value = receta.category.id;
@@ -164,6 +205,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         updateRemoveButtonsState();
     });
 
+    // Al elegir o escribir un nombre, proponer su unidad (evento "change": al salir del campo o elegir una sugerencia)
+    document.getElementById("contenedor-ingredientes").addEventListener("change", (e) => {
+        if (e.target.classList.contains("ing-name")) suggestUnit(e.target.closest(".fila-ingrediente"));
+    });
+
+    // Mostrar u ocultar las sugerencias según lo escrito (evento "input": en cada pulsación)
+    document.getElementById("contenedor-ingredientes").addEventListener("input", (e) => {
+        if (e.target.classList.contains("ing-name")) toggleSuggestions(e.target);
+    });
+
+    loadIngredientSuggestions();
     await loadCategories();
 
     const params = new URLSearchParams(window.location.search);
