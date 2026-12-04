@@ -1,5 +1,6 @@
 let selectedCategoryId = "";
 let searchQuery = "";
+let currentRecipes = []; // recetas visibles, para saber el título al pulsar "+"
 
 const DIFFICULTY_LABELS = {
     EASY: "Fácil",
@@ -60,6 +61,10 @@ async function loadRecipes() {
         // GET /api/recipes devuelve un Page de Spring: las recetas van en "content"
         const pageData = await apiRequest(endpoint);
         const recipes = pageData.content;
+        currentRecipes = recipes;
+
+        // El botón "+" solo se muestra con sesión iniciada (el planificador es privado)
+        const canPlan = isAuthenticated();
 
         if (recipes.length === 0) {
             grid.innerHTML = `
@@ -118,8 +123,14 @@ async function loadRecipes() {
                 </div>
               </div>
 
-              <div class="card-footer bg-transparent text-muted small text-end py-2">
-                Subido por: ${escapeHtml(receta.authorName)}
+              <div class="card-footer bg-transparent text-muted small d-flex justify-content-between align-items-center py-2">
+                ${canPlan ? `
+                  <button type="button" class="btn btn-card btn-sm btn-add-plan" data-recipe-id="${receta.id}" title="Añadir al planificador">
+                    <img src="img/mas.png" alt="" class="me-1" style="width: 12px; height: 12px; object-fit: contain;">
+                    Planificar
+                  </button>
+                ` : "<span></span>"}
+                <span>Subido por: ${escapeHtml(receta.authorName)}</span>
               </div>
             </div>
           </div>
@@ -165,6 +176,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         sessionStorage.removeItem("gc_flash_success");
     }
+
+    // Delegación de eventos: las tarjetas se crean de nuevo en cada loadRecipes()
+    document.getElementById("recipes-grid").addEventListener("click", (e) => {
+        const planBtn = e.target.closest(".btn-add-plan");
+        if (!planBtn) return;
+        const recipeId = Number(planBtn.dataset.recipeId);
+        const receta = currentRecipes.find((r) => r.id === recipeId);
+        openPlanModal(recipeId, receta.title); // función de plan-modal.js
+    });
 
     loadCategories();
     loadRecipes();

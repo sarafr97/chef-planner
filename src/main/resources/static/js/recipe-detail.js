@@ -46,13 +46,18 @@ async function loadRecipeDetail() {
 
     try {
         const receta = await apiRequest(`/recipes/${recipeId}`);
-        document.title = `${receta.title} - Good cooking`;
+        document.title = `${receta.title} - Chef planner`;
 
+        // Campos de RecipeDetailResponse: author { id, name }, category { id, name },
+        // ingredients [ { ingredientId, name, quantity, unit } ]
         const imgUrl = receta.hasImage ? `/api/recipes/${receta.id}/image` : "img/plato.png";
         const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || "Sin indicar";
 
+        // Puede gestionarla el autor o un ADMIN (mismo criterio que RecipeService)
         const currentUser = getCurrentUser();
         const canManage = currentUser && (currentUser.id === receta.author.id || isAdmin());
+        // Cualquier usuario con sesión puede planificar la receta, sea suya o no
+        const canPlan = isAuthenticated();
 
         const ingredientsHtml = receta.ingredients
             .map((ing) => `
@@ -78,16 +83,13 @@ async function loadRecipeDetail() {
         <div class="carta-receta">
           <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
             <span class="badge etiqueta-categoria">${escapeHtml(receta.category.name)}</span>
-            ${
-            canManage
-                ? `
-              <div class="d-flex gap-2">
+            <div class="d-flex gap-2">
+              ${canPlan ? `<button type="button" class="btn btn-card" id="add-to-plan-btn">+ Planificar</button>` : ""}
+              ${canManage ? `
                 <a href="recipe-form.html?id=${receta.id}" class="btn btn-card">Editar</a>
                 <button type="button" class="btn btn-card" id="delete-recipe-btn">Borrar</button>
-              </div>
-            `
-                : ""
-        }
+              ` : ""}
+            </div>
           </div>
 
           <h1 class="display-5 fw-bold mb-3 titulo">${escapeHtml(receta.title)}</h1>
@@ -131,6 +133,12 @@ async function loadRecipeDetail() {
         </div>
       </div>
     `;
+
+        // Botón "+ Planificar": abre el modal de plan-modal.js
+        const addToPlanBtn = document.getElementById("add-to-plan-btn");
+        if (addToPlanBtn) {
+            addToPlanBtn.addEventListener("click", () => openPlanModal(receta.id, receta.title));
+        }
 
         // Evento de borrado si es el dueño
         const deleteBtn = document.getElementById("delete-recipe-btn");

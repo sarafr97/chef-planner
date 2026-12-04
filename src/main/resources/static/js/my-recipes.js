@@ -127,6 +127,11 @@ function renderMyRecipes() {
                   Borrar
                 </button>
               </div>
+
+              <button type="button" class="btn btn-card btn-add-plan" data-recipe-id="${receta.id}" title="Añadir al planificador">
+                <img src="img/mas.png" alt="" class="me-1" style="width: 12px; height: 12px; object-fit: contain;">
+                Planificar
+              </button>
             </div>
           </div>
         </div>
@@ -167,7 +172,6 @@ async function loadMyRecipes() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Protección de ruta privada (equivale a if (!isset($_SESSION['usuario_id'])))
     if (!isAuthenticated()) {
         window.location.href = "login.html";
         return;
@@ -179,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
         sessionStorage.removeItem("gc_flash_success");
     }
 
+    // Avisos de error que llegan desde otra página (p. ej. recipe-form sin permiso)
     const flashError = sessionStorage.getItem("gc_flash_error");
     if (flashError) {
         showAlert(flashError, "error");
@@ -194,6 +199,16 @@ document.addEventListener("DOMContentLoaded", () => {
             renderMyRecipes();
         });
     }
+
+    // Botón "Planificar": delegación de eventos, porque las tarjetas se
+    // vuelven a crear en cada renderMyRecipes()
+    document.getElementById("my-recipes-grid").addEventListener("click", (e) => {
+        const planBtn = e.target.closest(".btn-add-plan");
+        if (!planBtn) return;
+        const recipeId = Number(planBtn.dataset.recipeId);
+        const receta = allMyRecipes.find((r) => r.id === recipeId);
+        openPlanModal(recipeId, receta.title); // función de plan-modal.js
+    });
 
     loadCategoriesBar();
     loadMyRecipes();
