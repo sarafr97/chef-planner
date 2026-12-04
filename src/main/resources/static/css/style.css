@@ -121,3 +121,65 @@ select.buscador:has(option[value=""]:checked) {
 select.buscador option {
     color: #332312;
 }
+
+
+/* ===== Planificador semanal ===== */
+.tabla-planificador {
+    background-color: #FFFFFC;
+    border-color: #736558;
+    min-width: 900px;
+    table-layout: fixed;
+}
+
+.tabla-planificador th,
+.tabla-planificador td {
+    background-color: #FFFFFC;
+    color: #332312;
+    height: 70px; /* las celdas vacías no quedan aplastadas */
+}
+
+.tabla-planificador th:first-child {
+    width: 110px;
+}
+
+/* Columna del día actual resaltada */
+.tabla-planificador th.dia-hoy {
+    background-color: #736558;
+    color: #E8E2DC;
+}
+
+/* Botón pequeño con la X para quitar una receta del hueco */
+.btn-quitar {
+    background: none;
+    border: none;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.btn-quitar img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+
+/* ===== Lista de la compra ===== */
+.lista-compra .list-group-item {
+    background-color: #FFFFFC;
+    border-color: #736558;
+    color: #332312;
+}
+
+/* Casilla con los colores de la web */
+.lista-compra .form-check-input:checked {
+    background-color: #736558;
+    border-color: #736558;
+}
+
+/* Artículo ya comprado: tachado y más claro */
+.lista-compra .comprado label,
+.lista-compra .comprado span {
+    text-decoration: line-through;
+    color: #9a8e83;
+}
+
