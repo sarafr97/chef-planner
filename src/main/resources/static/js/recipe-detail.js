@@ -4,17 +4,6 @@ const DIFFICULTY_LABELS = {
     HARD: "Difícil",
 };
 
-const UNIT_LABELS = {
-    UNIT: "ud",
-    G: "g",
-    KG: "kg",
-    ML: "ml",
-    L: "l",
-    TBSP: "cucharadas",
-    TSP: "cucharaditas",
-    PINCH: "pizca",
-};
-
 async function loadCategoriesBar() {
     const nav = document.getElementById("categories-nav");
     if (!nav) return;
@@ -46,7 +35,7 @@ async function loadRecipeDetail() {
 
     try {
         const receta = await apiRequest(`/recipes/${recipeId}`);
-        document.title = `${receta.title} - Chef planner`;
+        document.title = `${receta.title} - Chef Planner`;
 
         // Campos de RecipeDetailResponse: author { id, name }, category { id, name },
         // ingredients [ { ingredientId, name, quantity, unit } ]
@@ -63,7 +52,7 @@ async function loadRecipeDetail() {
             .map((ing) => `
               <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-bottom" style="border-color: #736558 !important;">
                 <span> ▹ ${escapeHtml(ing.name)}</span>
-                <span class="fw-bold">${ing.quantity} ${UNIT_LABELS[ing.unit]}</span>
+                <span class="fw-bold">${formatAmount(ing.quantity, ing.unit)}</span>
               </li>
             `)
             .join("");

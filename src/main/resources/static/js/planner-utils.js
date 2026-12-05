@@ -20,6 +20,29 @@ const MEAL_TYPES = [
     { key: "DINNER", label: "Cena" },
 ];
 
+// Unidades del enum Unit del backend: [singular, plural]
+const UNIT_LABELS = {
+    UNIT: ["ud", "ud"],
+    G: ["g", "g"],
+    KG: ["kg", "kg"],
+    ML: ["ml", "ml"],
+    L: ["l", "l"],
+    TBSP: ["cucharada", "cucharadas"],
+    TSP: ["cucharadita", "cucharaditas"],
+    PINCH: ["pizca", "pizcas"],
+};
+
+// 0.5 + "KG" → "0,5 kg", 1 + "TBSP" → "1 cucharada", 2 + "TBSP" → "2 cucharadas"
+function formatAmount(quantity, unit) {
+    const number = Number(quantity);
+    const [singular, plural] = UNIT_LABELS[unit];
+    const text = number.toLocaleString("es-ES", { maximumFractionDigits: 2 });
+    return `${text} ${number === 1 ? singular : plural}`;
+}
+
+// --- Fechas ---
+// Se trabaja siempre con la fecha LOCAL: toISOString() convierte a UTC y, en España,
+// la medianoche del lunes pasaría a ser las 23:00 del domingo.
 
 // Valores del enum DayOfWeek del backend, en el orden de getDay() de JS (0 = domingo)
 const DAY_KEYS_BY_JS_INDEX = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];

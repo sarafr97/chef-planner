@@ -3,22 +3,10 @@
 // artículo solo se guarda en este navegador (localStorage).
 // Las funciones de fechas vienen de planner-utils.js.
 
-// Valores del enum Unit del backend → texto que ve el usuario
-const UNIT_LABELS = {
-    UNIT: "ud",
-    G: "g",
-    KG: "kg",
-    ML: "ml",
-    L: "l",
-    TBSP: "cucharadas",
-    TSP: "cucharaditas",
-    PINCH: "pizca",
-};
-
 // --- Estado de la página ---
 let currentMonday = ""; // lunes de la semana visible, "YYYY-MM-DD"
 let mealPlanId = null;  // id del plan de esa semana (lo da GET /meal-plans)
-let items = [];         // ItemShopList[]: { ingredientId, ingredientName, unit, totalQuantity }
+let items = [];         // un elemento por ingrediente: { ingredientId, ingredientName, amounts: ["1 pizca", ...] }
 let boughtKeys = [];    // claves de los artículos marcados como comprados
 
 function showAlert(message, type = "success") {
@@ -28,10 +16,27 @@ function showAlert(message, type = "success") {
 }
 
 // --- Artículos comprados (localStorage) ---
-// El backend agrupa por ingrediente Y unidad (200 g de harina y 1 cucharada de
-// harina son líneas distintas), así que la clave de cada artículo combina los dos.
+// Cada artículo es un ingrediente, así que su clave es el id del ingrediente
 function itemKey(item) {
-    return `${item.ingredientId}-${item.unit}`;
+    return String(item.ingredientId);
+}
+
+// El backend devuelve una línea por ingrediente y unidad, porque gramos y cucharadas
+// no se pueden sumar. Aquí se juntan las de un mismo ingrediente en un solo artículo:
+// "Sal: 1 pizca + 1 cucharada"
+function groupByIngredient(lines) {
+    const groups = new Map();
+    lines.forEach((line) => {
+        if (!groups.has(line.ingredientId)) {
+            groups.set(line.ingredientId, {
+                ingredientId: line.ingredientId,
+                ingredientName: line.ingredientName,
+                amounts: [],
+            });
+        }
+        groups.get(line.ingredientId).amounts.push(formatAmount(line.totalQuantity, line.unit));
+    });
+    return [...groups.values()];
 }
 
 // Una entrada de localStorage por plan semanal: cada semana tiene sus marcas
@@ -63,7 +68,8 @@ async function loadShoppingList() {
         // 2) Lista calculada por el backend
         const shoppingList = await apiRequest(`/meal-plans/${mealPlanId}/shopping-list`);
         // Orden alfabético para que sea fácil de recorrer en el supermercado
-        items = shoppingList.items.sort((a, b) => a.ingredientName.localeCompare(b.ingredientName, "es"));
+        items = groupByIngredient(shoppingList.items)
+            .sort((a, b) => a.ingredientName.localeCompare(b.ingredientName, "es"));
 
         loadBoughtKeys();
         renderList();
@@ -77,11 +83,6 @@ function renderWeekLabel() {
     const year = parseISODate(sunday).getFullYear();
     document.getElementById("week-label").textContent =
         `Semana del ${formatShortDate(currentMonday)} al ${formatShortDate(sunday)} de ${year}`;
-}
-
-// 1200.00 → "1200", 0.5 → "0,5" (formato español, máximo 2 decimales)
-function formatQuantity(quantity) {
-    return Number(quantity).toLocaleString("es-ES", { maximumFractionDigits: 2 });
 }
 
 function renderList() {
@@ -108,7 +109,7 @@ function renderList() {
             <li class="list-group-item d-flex align-items-center gap-3 ${bought ? "comprado" : ""}">
                 <input class="form-check-input m-0" type="checkbox" id="item-${key}" data-key="${key}" ${bought ? "checked" : ""}>
                 <label class="form-check-label flex-grow-1" for="item-${key}">${escapeHtml(item.ingredientName)}</label>
-                <span class="fw-semibold text-nowrap">${formatQuantity(item.totalQuantity)} ${UNIT_LABELS[item.unit]}</span>
+                <span class="fw-semibold text-end">${item.amounts.join(" + ")}</span>
             </li>
         `;
     }).join("");
