@@ -14,7 +14,7 @@ function createPlanModal() {
     document.body.insertAdjacentHTML("beforeend", `
         <div class="modal fade" id="planModal" tabindex="-1" aria-labelledby="planModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
-                <form class="modal-content" id="plan-modal-form">
+                <form class="modal-content" id="plan-modal-form" novalidate>
                     <div class="modal-header">
                         <h5 class="modal-title titulo" id="planModalLabel">Añadir al planificador</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
@@ -56,9 +56,16 @@ function openPlanModal(recipeId, recipeTitle) {
 async function submitPlanModal(e) {
     e.preventDefault();
 
+    const dateValue = document.getElementById("plan-date").value;
+    if (!dateValue) {
+        document.getElementById("plan-modal-alert").innerHTML =
+            `<div class="mensaje-error">Elige un día.</div>`;
+        return;
+    }
+
     // De la fecha elegida sacamos lo que pide el backend:
     // el lunes de esa semana (weekStart) y el día (dayOfWeek)
-    const date = parseISODate(document.getElementById("plan-date").value);
+    const date = parseISODate(dateValue);
     const weekStart = getMondayISO(date);
     const dayOfWeek = DAY_KEYS_BY_JS_INDEX[date.getDay()];
     const mealType = document.getElementById("plan-meal").value;

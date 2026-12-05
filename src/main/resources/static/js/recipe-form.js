@@ -23,6 +23,48 @@ function showFormAlert(message, type = "error") {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// --- Errores de validación bajo cada campo ---
+// Campos que llevan su propio mensaje de error debajo
+const FIELD_IDS = ["title", "categoryId", "preparationTime", "servings", "difficulty", "description", "steps"];
+
+// Crea bajo cada campo (y bajo los ingredientes) un hueco para su mensaje. Está siempre,
+// aunque vacío, con una altura fija (CSS .mensaje-campo): así el formulario no se mueve
+// cuando aparece un mensaje
+function createErrorSlots() {
+    FIELD_IDS.forEach((id) => {
+        document.getElementById(id)
+            .insertAdjacentHTML("afterend", `<div class="mensaje-campo" id="error-${id}"></div>`);
+    });
+    document.getElementById("contenedor-ingredientes")
+        .insertAdjacentHTML("afterend", `<div class="mensaje-campo" id="error-ingredients"></div>`);
+}
+
+// Muestra el mensaje bajo el campo y lo marca (borde con la clase is-invalid de Bootstrap)
+function setFieldError(id, message) {
+    document.getElementById(`error-${id}`).textContent = message;
+    const field = document.getElementById(id);
+    if (field) field.classList.add("is-invalid");
+}
+
+function clearFieldErrors() {
+    document.querySelectorAll("#recipe-form .mensaje-campo").forEach((el) => (el.textContent = ""));
+    document.querySelectorAll("#recipe-form .is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+}
+
+// Al corregir un campo marcado, se le quita el error sin esperar a volver a enviar
+function clearErrorOnEdit(e) {
+    const field = e.target;
+    if (!field.classList.contains("is-invalid")) return;
+    field.classList.remove("is-invalid");
+
+    if (FIELD_IDS.includes(field.id)) {
+        document.getElementById(`error-${field.id}`).textContent = "";
+    } else if (!document.querySelector("#contenedor-ingredientes .is-invalid")) {
+        // Era un ingrediente y ya no queda ninguno marcado
+        document.getElementById("error-ingredients").textContent = "";
+    }
+}
+
 // Rellena el <datalist> con los ingredientes del catálogo (GET /api/ingredients).
 // El navegador los sugiere al escribir en cualquier input que tenga list="ingredients-list"
 async function loadIngredientSuggestions() {
@@ -171,6 +213,8 @@ async function loadRecipeForEdit(id) {
 
         // RecipeIngredientResponse: { ingredientId, name, quantity, unit }
         receta.ingredients.forEach((ing) => addIngredientRow(ing.name, ing.quantity, ing.unit));
+
+        document.getElementById("recipe-form").classList.remove("d-none");
     } catch (err) {
         showFormAlert(err.message);
     }
@@ -182,6 +226,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         window.location.href = "login.html";
         return;
     }
+
+    createErrorSlots();
+    document.getElementById("recipe-form").addEventListener("input", clearErrorOnEdit);
+    document.getElementById("recipe-form").addEventListener("change", clearErrorOnEdit);
 
     const navSearchForm = document.getElementById("nav-search-form");
     if (navSearchForm) {
@@ -216,10 +264,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     loadIngredientSuggestions();
-    await loadCategories();
-
     const params = new URLSearchParams(window.location.search);
     editingRecipeId = params.get("id");
+
+    // Al editar, el formulario se oculta hasta comprobar que la receta es tuya:
+    // así no se ve un instante antes de redirigir si no tienes permiso
+    const recipeForm = document.getElementById("recipe-form");
+    if (editingRecipeId) recipeForm.classList.add("d-none");
+
+    await loadCategories();
+
     if (editingRecipeId) {
         await loadRecipeForEdit(editingRecipeId);
     }
@@ -237,11 +291,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         const steps = document.getElementById("steps").value.trim();
 
         // Recogemos los ingredientes dinámicos
+        clearFieldErrors();
+
         const ingredients = [];
+        let incompleteRows = 0; // filas con algo escrito pero sin completar
         document.querySelectorAll("#contenedor-ingredientes .fila-ingrediente").forEach((row) => {
-            const ingredientName = row.querySelector(".ing-name").value.trim();
-            const quantity = Number(row.querySelector(".ing-quantity").value);
-            const unit = row.querySelector(".ing-unit").value;
+            const nameInput = row.querySelector(".ing-name");
+            const quantityInput = row.querySelector(".ing-quantity");
+            const unitSelect = row.querySelector(".ing-unit");
+
+            const ingredientName = nameInput.value.trim();
+            const quantity = Number(quantityInput.value);
+            const unit = unitSelect.value;
+
+            // Fila a medias: se marca en rojo cada parte que falta
+            const isEmpty = !ingredientName && !quantityInput.value && !unit;
+            if (!isEmpty && !(ingredientName && quantity > 0 && unit)) {
+                incompleteRows++;
+                if (!ingredientName) nameInput.classList.add("is-invalid");
+                if (!(quantity > 0)) quantityInput.classList.add("is-invalid");
+                if (!unit) unitSelect.classList.add("is-invalid");
+            }
 
             if (ingredientName && quantity > 0 && unit) {
                 ingredients.push({
@@ -252,8 +322,27 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
 
-        if (!title || !categoryId || preparationTime <= 0 || !description || !steps || ingredients.length === 0) {
-            showFormAlert("Por favor, rellena todos los campos obligatorios y añade al menos un ingrediente.");
+        // Validación propia (el formulario lleva novalidate): cada error, bajo su campo
+        if (!title) setFieldError("title", "Escribe el nombre de la receta.");
+        if (!categoryId) setFieldError("categoryId", "Elige una categoría.");
+        if (!(preparationTime > 0)) setFieldError("preparationTime", "Indica los minutos.");
+        if (!(servings > 0)) setFieldError("servings", "Indica las raciones.");
+        if (!difficulty) setFieldError("difficulty", "Elige una dificultad.");
+        if (!description) setFieldError("description", "Escribe una breve descripción.");
+        if (!steps) setFieldError("steps", "Escribe los pasos de preparación.");
+
+        if (incompleteRows > 0) {
+            setFieldError("ingredients", "Completa lo marcado en rojo (nombre, cantidad y unidad) o elimina la fila.");
+        } else if (ingredients.length === 0) {
+            setFieldError("ingredients", "Añade al menos un ingrediente con nombre, cantidad y unidad.");
+        }
+
+        // Si hay errores, se lleva al usuario al primero y no se envía nada
+        const firstError = document.querySelector("#recipe-form .is-invalid")
+            || document.querySelector("#recipe-form .mensaje-campo:not(:empty)");
+        if (firstError) {
+            firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (firstError.focus) firstError.focus({ preventScroll: true });
             return;
         }
 

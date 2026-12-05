@@ -23,7 +23,7 @@
                     <div id="auth-nav-container"></div>
 
                     <form class="d-flex" role="search" id="nav-search-form">
-                        <input class="form-control me-2 buscador" type="search" id="nav-search-input" placeholder="Buscar..." aria-label="Search">
+                        <input class="form-control me-2 buscador" type="search" id="nav-search-input" placeholder="Buscar..." aria-label="Search" autocomplete="off">
                         <button class="btn" type="submit">Buscar</button>
                     </form>
                 </div>
@@ -47,20 +47,20 @@
 
                     <div id="alert-container"></div>
 
-                    <form id="recipe-form" enctype="multipart/form-data">
+                    <form id="recipe-form" enctype="multipart/form-data" novalidate>
                         <div class="row">
 
                             <!-- COLUMNA IZQUIERDA (6 de 12) -->
                             <div class="col-lg-6">
 
                                 <!-- Título de la receta -->
-                                <div class="mb-3">
+                                <div class="mb-1">
                                     <label for="title" class="form-label fw-bold" style="color: #332312;">Nombre de la receta *</label>
                                     <input type="text" id="title" name="title" class="form-control buscador" required>
                                 </div>
 
                                 <!-- Categoría -->
-                                <div class="mb-3">
+                                <div class="mb-1">
                                     <label for="categoryId" class="form-label fw-bold" style="color: #332312;">Categoría *</label>
                                     <select id="categoryId" name="categoryId" class="form-select buscador" required>
                                         <option value="" selected disabled>Selecciona una categoría...</option>
@@ -68,7 +68,7 @@
                                 </div>
 
                                 <!-- Tiempo de preparación y Raciones -->
-                                <div class="row g-2 mb-3">
+                                <div class="row g-2 mb-1">
                                     <div class="col-md-7">
                                         <label for="preparationTime" class="form-label fw-bold" style="color: #332312;">Tiempo de preparación (minutos) *</label>
                                         <input type="number" id="preparationTime" name="preparationTime" min="1" class="form-control buscador" required>
@@ -80,7 +80,7 @@
                                 </div>
 
                                 <!-- Dificultad -->
-                                <div class="mb-3">
+                                <div class="mb-1">
                                     <label for="difficulty" class="form-label fw-bold" style="color: #332312;">Dificultad *</label>
                                     <select id="difficulty" name="difficulty" class="form-select buscador" required>
                                         <option value="EASY">Baja (Fácil)</option>
@@ -90,7 +90,7 @@
                                 </div>
 
                                 <!-- Descripción -->
-                                <div class="mb-3">
+                                <div class="mb-1">
                                     <label for="description" class="form-label fw-bold" style="color: #332312;">Breve descripción *</label>
                                     <input type="text" id="description" name="description" class="form-control buscador" required>
                                 </div>
@@ -101,7 +101,7 @@
                             <div class="col-lg-6">
 
                                 <!-- Pasos de preparación -->
-                                <div class="mb-3">
+                                <div class="mb-1">
                                     <label for="steps" class="form-label fw-bold" style="color: #332312;">Instrucciones numeradas *</label>
                                     <textarea id="steps" name="steps" cols="20" rows="5" class="form-control buscador" required></textarea>
                                 </div>
@@ -117,7 +117,7 @@
                                     <div id="contenedor-ingredientes">
                                         <div class="row g-2 mb-2 fila-ingrediente">
                                             <div class="col-md-5">
-                                                <input type="text" class="form-control buscador ing-name" list="ingredients-list" autocomplete="off" placeholder="Ej: Harina de trigo" required>
+                                                <input type="text" class="form-control buscador ing-name" autocomplete="off" placeholder="Ej: Harina de trigo" required>
                                             </div>
                                             <div class="col-md-3">
                                                 <input type="number" step="any" min="0.01" class="form-control buscador ing-quantity" placeholder="Ej: 200" required>
