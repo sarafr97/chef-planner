@@ -190,6 +190,15 @@ document.addEventListener("DOMContentLoaded", () => {
             currentPage = 0; // una búsqueda nueva empieza siempre en la primera página
             loadRecipes();
         });
+
+        // Al vaciar el buscador (borrando o con su X) se quita la búsqueda sin tener que pulsar Buscar
+        searchInput.addEventListener("input", () => {
+            if (searchInput.value.trim() === "" && searchQuery !== "") {
+                searchQuery = "";
+                currentPage = 0;
+                loadRecipes();
+            }
+        });
     }
 
     const flashMsg = sessionStorage.getItem("gc_flash_success");

@@ -61,7 +61,9 @@ function renderMyRecipes() {
     if (filtered.length === 0) {
         grid.innerHTML = `
       <div class="col-12 text-center">
-        <p class="text-muted">No hay recetas disponibles todavía.</p>
+        <p class="text-muted">${allMyRecipes.length === 0
+            ? "Todavía no has creado ninguna receta."
+            : "Ninguna de tus recetas coincide con la búsqueda."}</p>
       </div>
     `;
         return;
@@ -193,11 +195,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchForm = document.getElementById("my-search-form");
     const searchInput = document.getElementById("my-search-input");
     if (searchForm && searchInput) {
-        searchForm.addEventListener("submit", (e) => {
-            e.preventDefault();
+        // Las recetas ya están en memoria (allMyRecipes), así que se filtra mientras se escribe
+        searchInput.addEventListener("input", () => {
             searchQuery = searchInput.value.trim();
             renderMyRecipes();
         });
+        // Enter en el buscador no debe recargar la página
+        searchForm.addEventListener("submit", (e) => e.preventDefault());
     }
 
     // Botón "Planificar": delegación de eventos, porque las tarjetas se
