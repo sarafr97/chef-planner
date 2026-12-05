@@ -1,5 +1,6 @@
 //Para guardar los datos del usuario en el navegador (localStorage) y dibujar el menú de usuario en la barra superior de todas las páginas
 
+// El backend devuelve UserAuthResponse: { token, user: { id, name, email, role } }
 function saveSession(authResponse) {
     localStorage.setItem("gc_token", authResponse.token);
     localStorage.setItem("gc_user", JSON.stringify(authResponse.user));
@@ -33,7 +34,7 @@ function renderAuthNav() {
 
     if (user) {
         container.innerHTML = `
-      <div class="dropdown ms-2">
+      <div class="dropdown">
         <button class="btn btn-login dropdown-toggle d-inline-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
           <img src="img/usuario.png" alt="Usuario" class="me-2" style="width: 20px; height: 20px; object-fit: contain;">
           Hola, ${escapeHtml(user.name)}
@@ -42,11 +43,13 @@ function renderAuthNav() {
         <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="background-color: #FFFFFC;">
           <li>
             <a class="dropdown-item py-2 fw-semibold" href="recipe-form.html" style="color: #332312;">
+              <img src="img/mas.png" alt="Crear" class="me-2" style="width: 15px; height: 15px;">
               Nueva receta
             </a>
           </li>
           <li>
             <a class="dropdown-item py-2 fw-semibold" href="my-recipes.html" style="color: #332312;">
+              <img src="img/mis_recetas.png" alt="Recetas" class="me-2" style="width: 15px; height: 15px;">
               Mis recetas
             </a>
           </li>
@@ -73,7 +76,7 @@ function renderAuthNav() {
     } else {
         // Si es visitante, pintamos tu botón de login
         container.innerHTML = `
-      <a href="login.html" class="btn ms-2 d-inline-flex align-items-center btn-login">
+      <a href="login.html" class="btn d-inline-flex align-items-center btn-login">
         <img src="img/usuario.png" alt="Login" class="me-2" style="width: 20px; height: 20px; object-fit: contain;">
         login
       </a>

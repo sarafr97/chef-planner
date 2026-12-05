@@ -183,3 +183,45 @@ select.buscador option {
     color: #9a8e83;
 }
 
+/* ===== Categorías en móvil: una sola fila que se desplaza en horizontal ===== */
+@media (max-width: 767.98px) {
+    #categories-nav {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+    }
+
+    a.cat-link {
+        padding: 12px 16px;
+        white-space: nowrap;
+    }
+}
+
+
+/* ===== Errores de validación del formulario de recetas ===== */
+/* Hueco bajo cada campo: altura fija aunque esté vacío, para que el formulario no se mueva */
+.mensaje-campo {
+    min-height: 1.1rem;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    color: #7D3320;
+}
+
+/* Campo con error: borde en el color de los mensajes de error de la web, sin el icono rojo de Bootstrap */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #7D3320;
+}
+
+.form-control.is-invalid {
+    background-image: none;
+    padding-right: 0.75rem;
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    border-color: #7D3320;
+    box-shadow: 0 0 0 0.2rem rgba(125, 51, 32, 0.25);
+}
+
+
