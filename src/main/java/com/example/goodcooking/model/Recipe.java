@@ -55,6 +55,7 @@ public class Recipe {
     @Column(length = 20)
     private Difficulty difficulty;
 
+    @Basic(fetch = FetchType.LAZY)
     @Column(name = "image_data", columnDefinition = "bytea")
     private byte[] imageData;
 
