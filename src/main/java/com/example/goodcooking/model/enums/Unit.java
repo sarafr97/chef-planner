@@ -6,4 +6,7 @@ public enum Unit {
     ML,
     L,
     UNIT,
+    TBSP, //Cucharadas
+    TSP, //Cucharaditas
+    PINCH //Pizca
 }

@@ -1,0 +1,227 @@
+/*Declaramos la fuente personalizada */
+@font-face {
+    font-family: 'MiFuenteRecetas'; /* El nombre que tú quieras darle */
+    src: url('../fonts/fuente_recetas2.otf') format('opentype'); /* Ajusta el nombre del archivo exacto */
+    font-weight: normal;
+    font-style: normal;
+}
+
+.body{
+    background-color: #F5F2ED;
+    min-height: 100vh; /* OBLIGA al fondo a cubrir como mínimo toda la pantalla */
+    font-family: 'MiFuenteRecetas';
+}
+
+.titulo{
+    color: #332312;
+}
+
+span.badge.etiqueta-categoria{
+    background-color: #736558 !important;
+    color: #E8E2DC !important;
+}
+
+/* Cambiamos de color la barra de navegación */
+.navbar-estilo{
+    background-color: #736558;
+    color: #E8E2DC;
+}
+
+/* Cambiamos el color del texto de la barra de navegación*/
+.navbar-estilo .nav-link,
+.navbar-estilo .navbar-brand {
+    color: #E8E2DC !important;
+}
+
+/*Formato de botones*/
+.btn, .buscador{
+    background-color: #FFFFFC;
+    border-color: #332312;
+    color: #332312;
+
+    /*Modificamos el tamaño de la letra*/
+    font-size: 1rem;       
+    padding: 6px 14px;     /* Reduce el relleno interno para que no se vea tosco */
+    line-height: 1.2;      /* Ajusta la altura de línea */
+    font-weight: 500;      /* Mismo grosor que tus enlaces .cat-link */
+}
+
+.btn-card {
+    background-color: #FFFFFC;
+    border-color: #736558;
+    color: #736558;
+
+    font-size: 0.9rem;       
+    padding: 6px 14px;     
+    line-height: 1.2;      
+    font-weight: 500;      
+}
+
+.btn-card:hover {
+    background-color: #736558;
+    border-color: #FFFFFC;
+    color: #FFFFFC;
+
+    font-size: 0.9rem;       
+    padding: 6px 14px;     
+    line-height: 1.2;      
+    font-weight: 500;
+}
+
+.btn-login{
+    margin-right: 40px;
+}
+
+.card{
+    background-color: #FFFFFC;
+    border-color: #332312;
+    color: #332312;
+    padding: 20px;
+}
+
+/*Estilo de la segunda barra de navegación*/
+/* Enlaces de las categorías */
+a.cat-link {
+    color: #736558 !important; 
+    text-decoration: none !important; /* Elimina el subrayado */
+    transition: color 0.2s ease-in-out; /* Hace que el cambio de color sea suave */
+    font-weight: 500; /* Grosor de letra normal tirando a cuerpo */
+    display: inline-block; /*Para que funcione el padding*/
+    padding: 20px 50px;
+}
+
+/* Efecto al pasar el cursor por encima (Hover) */
+a.cat-link:hover {
+    color: #544637 !important; /* Se vuelve negro oscuro al pasar el ratón */
+    font-weight: 700; /* ¡Aquí ocurre la magia! Se pone en negrita */
+}
+
+/* Opcional: Estilo para la categoría que esté seleccionada (Activa) */
+a.cat-link.active {
+    color: #544637 !important;
+    font-weight: 700;
+}
+
+/*Formato de los mensajes de error y de éxito*/
+.mensaje-error{
+    color: #7D3320 !important;
+    font-weight: bold;
+}
+
+.mensaje-exito{
+    color: #56735B !important;
+    font-weight: bold;
+}
+
+/* Hace que la opción vacía del <select> tenga el mismo aspecto gris que un placeholder */
+select.buscador:has(option[value=""]:checked) {
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+select.buscador option {
+    color: #332312;
+}
+
+
+/* ===== Planificador semanal ===== */
+.tabla-planificador {
+    background-color: #FFFFFC;
+    border-color: #736558;
+    min-width: 900px;
+    table-layout: fixed;
+}
+
+.tabla-planificador th,
+.tabla-planificador td {
+    background-color: #FFFFFC;
+    color: #332312;
+    height: 70px; /* las celdas vacías no quedan aplastadas */
+}
+
+.tabla-planificador th:first-child {
+    width: 110px;
+}
+
+/* Columna del día actual resaltada */
+.tabla-planificador th.dia-hoy {
+    background-color: #736558;
+    color: #E8E2DC;
+}
+
+/* Botón pequeño con la X para quitar una receta del hueco */
+.btn-quitar {
+    background: none;
+    border: none;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.btn-quitar img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+
+/* ===== Lista de la compra ===== */
+.lista-compra .list-group-item {
+    background-color: #FFFFFC;
+    border-color: #736558;
+    color: #332312;
+}
+
+/* Casilla con los colores de la web */
+.lista-compra .form-check-input:checked {
+    background-color: #736558;
+    border-color: #736558;
+}
+
+/* Artículo ya comprado: tachado y más claro */
+.lista-compra .comprado label,
+.lista-compra .comprado span {
+    text-decoration: line-through;
+    color: #9a8e83;
+}
+
+/* ===== Categorías en móvil: una sola fila que se desplaza en horizontal ===== */
+@media (max-width: 767.98px) {
+    #categories-nav {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+    }
+
+    a.cat-link {
+        padding: 12px 16px;
+        white-space: nowrap;
+    }
+}
+
+
+/* ===== Errores de validación del formulario de recetas ===== */
+/* Hueco bajo cada campo: altura fija aunque esté vacío, para que el formulario no se mueva */
+.mensaje-campo {
+    min-height: 1.1rem;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    color: #7D3320;
+}
+
+/* Campo con error: borde en el color de los mensajes de error de la web, sin el icono rojo de Bootstrap */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #7D3320;
+}
+
+.form-control.is-invalid {
+    background-image: none;
+    padding-right: 0.75rem;
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    border-color: #7D3320;
+    box-shadow: 0 0 0 0.2rem rgba(125, 51, 32, 0.25);
+}
+
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis recetas - Chef Planner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="body">
+    <div class="container">
+        <!-- Primera barra de navegación -->
+        <nav class="navbar navbar-expand-md mt-4 rounded-2 navbar-estilo">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">Chef Planner</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end gap-3" id="navbarNav">
+                    <div id="auth-nav-container"></div>
+
+                    <form class="d-flex" role="search" id="my-search-form">
+                        <input class="form-control me-2 buscador" type="search" id="my-search-input" placeholder="Buscar en mis recetas..." aria-label="Search" autocomplete="off">
+                        <button class="btn" type="submit">Buscar</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Segunda barra de navegación -->
+    <nav class="subnav-categorias">
+        <div class="container d-flex justify-content-center flex-wrap" id="categories-nav">
+            <a href="#" class="cat-link active" data-category-id="">Todas</a>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL CON MIS RECETAS -->
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <h1 class="m-0 titulo">Mis recetas</h1>
+
+            <a href="recipe-form.html" class="btn" title="Crear receta">
+                <img src="img/mas.png" alt="Crear" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
+                Crear otra receta
+            </a>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <div class="row" id="my-recipes-grid">
+            <div class="col-12 text-center">
+                <p class="text-muted">Cargando tus recetas...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/planner-utils.js"></script>
+    <script src="js/plan-modal.js"></script>
+    <script src="js/my-recipes.js"></script>
+</body>
+</html>
