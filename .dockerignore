@@ -1,0 +1,10 @@
+# Archivos que Docker no debe copiar al construir la imagen
+target/
+.idea/
+*.iml
+.git/
+.mvn/
+mvnw
+mvnw.cmd
+HELP.md
+src/main/resources/application-local.yaml
