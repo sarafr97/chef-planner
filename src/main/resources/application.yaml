@@ -5,6 +5,12 @@ spring:
     import: optional:file:./src/main/resources/application-local.yaml
   datasource:
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      max-lifetime: 300000
+      idle-timeout: 120000
+      keepalive-time: 60000
   jpa:
     hibernate:
       ddl-auto: update
@@ -16,3 +22,9 @@ spring:
 
 jwt:
   secret: ${JWT_SECRET:clave-de-desarrollo-cambiar-en-local}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+server:
+  port: ${PORT:8080}
+
+  
