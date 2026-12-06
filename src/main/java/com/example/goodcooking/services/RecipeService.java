@@ -60,6 +60,7 @@ public class RecipeService {
     }
 
     //GET api/recipes/{id}/image (devuelve la imagen para usarla en <img src>
+    @Transactional(readOnly = true)
     public Recipe getRecipeImage(Long id) {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Receta", id));
@@ -174,7 +175,7 @@ public class RecipeService {
     //Valida y guarda la foto en binario
     private void applyImage(Recipe recipe, MultipartFile image) {
         if (image.getSize() > MAX_IMAGE_SIZE) {
-            throw new IllegalArgumentException("La imagen no puede superar 1 MB");
+            throw new IllegalArgumentException("La imagen no puede superar 10 MB");
         }
         String contentType = image.getContentType();
         if (contentType == null || !ALLOWED_IMAGE_TYPES.contains(contentType)) {
