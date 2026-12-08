@@ -1,71 +1,94 @@
+/* ===== Paleta de colores (Tomate y azul petróleo) ===== */
+/* Si se quiere cambiar la paleta, solo se tocan estas variables */
+:root {
+    --color-fondo: #FAF6F0;            /* fondo crema de la página */
+    --color-superficie: #FFFFFC;       /* fondo de tarjetas, tablas y listas */
+    --color-tarjeta: #EFE7DB;          /* fondo suave para zonas destacadas */
+    --color-borde: #E2D8CA;            /* bordes suaves */
+    --color-texto: #2A211C;            /* texto principal */
+    --color-texto-suave: #6A5C52;      /* textos secundarios */
+    --color-texto-apagado: #A0958B;    /* artículos comprados, textos deshabilitados */
+    --color-principal: #C8452C;        /* tomate */
+    --color-principal-oscuro: #A8361F; /* tomate para textos pequeños y hover */
+    --color-principal-claro: #F6DED6;  /* fondo de etiquetas */
+    --color-secundario: #1F4E5F;       /* azul petróleo */
+    --color-secundario-claro: #D6E4EA; /* fondo de etiquetas secundarias */
+    --color-error: #8E2A1C;
+    --color-exito: #2F6B4F;
+}
+
 /*Declaramos la fuente personalizada */
 @font-face {
-    font-family: 'MiFuenteRecetas'; /* El nombre que tú quieras darle */
-    src: url('../fonts/fuente_recetas2.otf') format('opentype'); /* Ajusta el nombre del archivo exacto */
+    font-family: 'MiFuenteRecetas';
+    src: url('../fonts/fuente_recetas2.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
 }
 
 .body{
-    background-color: #F5F2ED;
-    min-height: 100vh; /* OBLIGA al fondo a cubrir como mínimo toda la pantalla */
+    background-color: var(--color-fondo);
+    min-height: 100vh; /* el fondo cubre como mínimo toda la pantalla */
     font-family: 'MiFuenteRecetas';
+    color: var(--color-texto);
 }
 
 .titulo{
-    color: #332312;
+    color: var(--color-texto);
 }
 
 span.badge.etiqueta-categoria{
-    background-color: #736558 !important;
-    color: #E8E2DC !important;
+    background-color: var(--color-secundario-claro) !important;
+    color: var(--color-secundario) !important;
 }
 
-/* Cambiamos de color la barra de navegación */
+/* Barra de navegación: sin fondo, integrada en la página */
 .navbar-estilo{
-    background-color: #736558;
-    color: #E8E2DC;
+    background-color: transparent;
+    color: var(--color-texto);
 }
 
-/* Cambiamos el color del texto de la barra de navegación*/
 .navbar-estilo .nav-link,
 .navbar-estilo .navbar-brand {
-    color: #E8E2DC !important;
+    color: var(--color-texto) !important;
+}
+
+.navbar-estilo .nav-link:hover {
+    color: var(--color-principal-oscuro) !important;
 }
 
 /*Formato de botones*/
 .btn, .buscador{
-    background-color: #FFFFFC;
-    border-color: #332312;
-    color: #332312;
+    background-color: var(--color-superficie);
+    border-color: var(--color-secundario);
+    color: var(--color-secundario);
 
-    /*Modificamos el tamaño de la letra*/
-    font-size: 1rem;       
-    padding: 6px 14px;     /* Reduce el relleno interno para que no se vea tosco */
-    line-height: 1.2;      /* Ajusta la altura de línea */
-    font-weight: 500;      /* Mismo grosor que tus enlaces .cat-link */
+    font-size: 1rem;
+    padding: 6px 14px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.btn:hover{
+    background-color: var(--color-secundario);
+    border-color: var(--color-secundario);
+    color: var(--color-superficie);
 }
 
 .btn-card {
-    background-color: #FFFFFC;
-    border-color: #736558;
-    color: #736558;
+    background-color: var(--color-superficie);
+    border-color: var(--color-principal);
+    color: var(--color-principal-oscuro);
 
-    font-size: 0.9rem;       
-    padding: 6px 14px;     
-    line-height: 1.2;      
-    font-weight: 500;      
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    line-height: 1.2;
+    font-weight: 500;
 }
 
 .btn-card:hover {
-    background-color: #736558;
-    border-color: #FFFFFC;
-    color: #FFFFFC;
-
-    font-size: 0.9rem;       
-    padding: 6px 14px;     
-    line-height: 1.2;      
-    font-weight: 500;
+    background-color: var(--color-principal);
+    border-color: var(--color-principal);
+    color: var(--color-superficie);
 }
 
 .btn-login{
@@ -73,43 +96,49 @@ span.badge.etiqueta-categoria{
 }
 
 .card{
-    background-color: #FFFFFC;
-    border-color: #332312;
-    color: #332312;
+    background-color: var(--color-superficie);
+    border-color: var(--color-borde);
+    color: var(--color-texto);
     padding: 20px;
+}
+
+/* Campos con el foco: borde tomate en lugar del azul de Bootstrap */
+.form-control:focus,
+.form-select:focus,
+.buscador:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 0.2rem var(--color-principal-claro);
 }
 
 /*Estilo de la segunda barra de navegación*/
 /* Enlaces de las categorías */
 a.cat-link {
-    color: #736558 !important; 
-    text-decoration: none !important; /* Elimina el subrayado */
-    transition: color 0.2s ease-in-out; /* Hace que el cambio de color sea suave */
-    font-weight: 500; /* Grosor de letra normal tirando a cuerpo */
-    display: inline-block; /*Para que funcione el padding*/
+    color: var(--color-texto-suave) !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease-in-out;
+    font-weight: 500;
+    display: inline-block;
     padding: 20px 50px;
 }
 
-/* Efecto al pasar el cursor por encima (Hover) */
 a.cat-link:hover {
-    color: #544637 !important; /* Se vuelve negro oscuro al pasar el ratón */
-    font-weight: 700; /* ¡Aquí ocurre la magia! Se pone en negrita */
+    color: var(--color-principal-oscuro) !important;
+    font-weight: 700;
 }
 
-/* Opcional: Estilo para la categoría que esté seleccionada (Activa) */
 a.cat-link.active {
-    color: #544637 !important;
+    color: var(--color-principal-oscuro) !important;
     font-weight: 700;
 }
 
 /*Formato de los mensajes de error y de éxito*/
 .mensaje-error{
-    color: #7D3320 !important;
+    color: var(--color-error) !important;
     font-weight: bold;
 }
 
 .mensaje-exito{
-    color: #56735B !important;
+    color: var(--color-exito) !important;
     font-weight: bold;
 }
 
@@ -119,22 +148,22 @@ select.buscador:has(option[value=""]:checked) {
 }
 
 select.buscador option {
-    color: #332312;
+    color: var(--color-texto);
 }
 
 
 /* ===== Planificador semanal ===== */
 .tabla-planificador {
-    background-color: #FFFFFC;
-    border-color: #736558;
+    background-color: var(--color-superficie);
+    border-color: var(--color-borde);
     min-width: 900px;
     table-layout: fixed;
 }
 
 .tabla-planificador th,
 .tabla-planificador td {
-    background-color: #FFFFFC;
-    color: #332312;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
     height: 70px; /* las celdas vacías no quedan aplastadas */
 }
 
@@ -144,8 +173,8 @@ select.buscador option {
 
 /* Columna del día actual resaltada */
 .tabla-planificador th.dia-hoy {
-    background-color: #736558;
-    color: #E8E2DC;
+    background-color: var(--color-secundario);
+    color: var(--color-superficie);
 }
 
 /* Botón pequeño con la X para quitar una receta del hueco */
@@ -165,22 +194,22 @@ select.buscador option {
 
 /* ===== Lista de la compra ===== */
 .lista-compra .list-group-item {
-    background-color: #FFFFFC;
-    border-color: #736558;
-    color: #332312;
+    background-color: var(--color-superficie);
+    border-color: var(--color-borde);
+    color: var(--color-texto);
 }
 
 /* Casilla con los colores de la web */
 .lista-compra .form-check-input:checked {
-    background-color: #736558;
-    border-color: #736558;
+    background-color: var(--color-principal);
+    border-color: var(--color-principal);
 }
 
 /* Artículo ya comprado: tachado y más claro */
 .lista-compra .comprado label,
 .lista-compra .comprado span {
     text-decoration: line-through;
-    color: #9a8e83;
+    color: var(--color-texto-apagado);
 }
 
 /* ===== Categorías en móvil: una sola fila que se desplaza en horizontal ===== */
@@ -204,13 +233,13 @@ select.buscador option {
     min-height: 1.1rem;
     margin-top: 0.2rem;
     font-size: 0.8rem;
-    color: #7D3320;
+    color: var(--color-error);
 }
 
-/* Campo con error: borde en el color de los mensajes de error de la web, sin el icono rojo de Bootstrap */
+/* Campo con error: borde del color de error, sin el icono rojo de Bootstrap */
 .form-control.is-invalid,
 .form-select.is-invalid {
-    border-color: #7D3320;
+    border-color: var(--color-error);
 }
 
 .form-control.is-invalid {
@@ -220,8 +249,6 @@ select.buscador option {
 
 .form-control.is-invalid:focus,
 .form-select.is-invalid:focus {
-    border-color: #7D3320;
-    box-shadow: 0 0 0 0.2rem rgba(125, 51, 32, 0.25);
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 0.2rem rgba(142, 42, 28, 0.25);
 }
-
-
