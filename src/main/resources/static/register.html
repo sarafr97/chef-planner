@@ -9,56 +9,65 @@
 </head>
 <body class="body">
 
-<!-- Barra de navegación -->
 <div class="container">
-    <nav class="navbar navbar-expand-md mt-4 rounded-2 navbar-estilo">
+    <!-- Barra de navegación: logo, buscador y menú de usuario (igual en todas las páginas) -->
+    <nav class="navbar navbar-expand-md mt-4 navbar-estilo">
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">Chef Planner</a>
-            <a href="index.html" class="btn btn-sm">Volver al inicio</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse gap-3" id="navbarNav">
+                <!-- BUSCADOR: se busca al pulsar Enter -->
+                <form class="buscador-pill" role="search" id="nav-search-form">
+                    <input class="buscador-pill-input"
+                           type="search"
+                           id="nav-search-input"
+                           placeholder="Busca una receta..."
+                           aria-label="Buscar recetas"
+                           autocomplete="off">
+                </form>
+
+                <!-- BLOQUE DINÁMICO DE AUTENTICACIÓN (lo rellena auth.js) -->
+                <div id="auth-nav-container"></div>
+            </div>
         </div>
     </nav>
 </div>
 
-<!-- Cuerpo de la página para registrarse -->
+<!-- Formulario de registro -->
 <div class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
+    <div class="formulario-acceso">
+        <h1 class="text-center mb-4">Crea tu cuenta</h1>
 
-            <div class="carta-receta p-4">
-                <h2 class="text-center mb-4 fw-bold titulo">Crea tu cuenta</h2>
+        <!-- Contenedor de mensajes de error o éxito -->
+        <div id="auth-alert"></div>
 
-                <!-- Contenedor de mensajes de error o éxito -->
-                <div id="auth-alert"></div>
-
-                <!-- Formulario de registro -->
-                <form id="register-form" novalidate>
-
-                    <div class="mb-3">
-                        <label for="name" class="form-label fw-bold" style="color: #332312;">Nombre completo</label>
-                        <input type="text" id="name" name="name" class="form-control buscador" required placeholder="Tu nombre">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="email" class="form-label fw-bold" style="color: #332312;">Correo electrónico</label>
-                        <input type="email" id="email" name="email" class="form-control buscador" required placeholder="ejemplo@correo.com">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="password" class="form-label fw-bold" style="color: #332312;">Contraseña</label>
-                        <input type="password" id="password" name="password" class="form-control buscador" required minlength="8" placeholder="Mínimo 8 caracteres">
-                    </div>
-
-                    <button type="submit" class="btn w-100 py-2 mt-3 fw-bold">Registrarme</button>
-                </form>
-
-                <hr class="my-4" style="border-color: #736558;">
-
-                <p class="text-center mb-0 text-muted small">
-                    ¿Ya tienes una cuenta? <a href="login.html" class="fw-bold" style="color: #736558; text-decoration: none;">Inicia sesión aquí</a>
-                </p>
-
+        <form id="register-form" novalidate>
+            <div class="mb-3">
+                <label for="name" class="form-label">Nombre completo</label>
+                <input type="text" id="name" name="name" class="form-control buscador" required placeholder="Tu nombre">
             </div>
-        </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" id="email" name="email" class="form-control buscador" required placeholder="ejemplo@correo.com">
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" id="password" name="password" class="form-control buscador" required minlength="8" placeholder="Mínimo 8 caracteres">
+            </div>
+
+            <button type="submit" class="btn btn-principal w-100 mt-3">Registrarme</button>
+        </form>
+
+        <p class="text-center mt-4 mb-0 small text-muted">
+            ¿Ya tienes una cuenta? <a href="login.html" class="enlace-texto">Inicia sesión aquí</a>
+        </p>
     </div>
 </div>
 

@@ -8,23 +8,31 @@
     <link href="css/style.css" rel="stylesheet">
 </head>
 <body class="body">
+
 <div class="container">
-    <!-- Barra de navegación (el buscador lleva al catálogo, como en recipe-detail) -->
-    <nav class="navbar navbar-expand-md mt-4 rounded-2 navbar-estilo">
+    <!-- Barra de navegación: logo, buscador y menú de usuario (igual en todas las páginas) -->
+    <nav class="navbar navbar-expand-md mt-4 navbar-estilo">
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">Chef Planner</a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse justify-content-end gap-3" id="navbarNav">
-                <div id="auth-nav-container"></div>
-
-                <form class="d-flex" role="search" id="nav-search-form">
-                    <input class="form-control me-2 buscador" type="search" id="nav-search-input" placeholder="Buscar recetas..." aria-label="Search" autocomplete="off">
-                    <button class="btn" type="submit">Buscar</button>
+            <div class="collapse navbar-collapse gap-3" id="navbarNav">
+                <!-- BUSCADOR: se busca al pulsar Enter -->
+                <form class="buscador-pill" role="search" id="nav-search-form">
+                    <input class="buscador-pill-input"
+                           type="search"
+                           id="nav-search-input"
+                           placeholder="Busca una receta..."
+                           aria-label="Buscar recetas"
+                           autocomplete="off">
                 </form>
+
+                <!-- BLOQUE DINÁMICO DE AUTENTICACIÓN (lo rellena auth.js) -->
+                <div id="auth-nav-container"></div>
             </div>
         </div>
     </nav>
@@ -32,14 +40,11 @@
 
 <div class="container my-5">
     <!-- Cabecera: título + accesos al catálogo (para añadir recetas) y a la lista de la compra -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <h1 class="m-0 titulo">Planificador semanal</h1>
+    <div class="cabecera-pagina">
+        <h1>Planificador semanal</h1>
         <div class="d-flex gap-2 flex-wrap">
-            <a href="index.html" class="btn">
-                <img src="img/mas.png" alt="" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
-                Añadir recetas
-            </a>
-            <a href="shopping-list.html" class="btn" id="shopping-list-link">Ver lista de la compra</a>
+            <a href="index.html" class="btn">Añadir recetas</a>
+            <a href="shopping-list.html" class="btn btn-principal" id="shopping-list-link">Ver lista de la compra</a>
         </div>
     </div>
 

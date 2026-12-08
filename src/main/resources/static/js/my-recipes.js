@@ -72,70 +72,37 @@ function renderMyRecipes() {
     grid.innerHTML = filtered
         .map((receta) => {
             const desc = receta.description || "";
-            const shortDesc = desc.length > 60 ? desc.substring(0, 60) + "..." : desc;
+            const shortDesc = desc.length > 80 ? desc.substring(0, 80) + "..." : desc;
             const imgUrl = receta.hasImage ? `/api/recipes/${receta.id}/image` : "img/plato.png";
             const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || "Sin indicar";
+            const categoryName = receta.category ? receta.category.name : "";
 
             return `
-        <div class="col-md-6 col-lg-4 mb-4" id="recipe-card-${receta.id}">
-          <div class="card h-100 shadow-sm overflow-hidden">
-            <div class="row g-0 h-100">
-              <div class="col-7 d-flex flex-column justify-content-between">
-                <div class="card-body p-3">
-                  <h5 class="card-title">
-                    <a href="recipe-detail.html?id=${receta.id}" class="text-decoration-none titulo">
-                      ${escapeHtml(receta.title)}
-                    </a>
-                  </h5>
+        <div class="col-sm-6 col-xl-4 mb-5" id="recipe-card-${receta.id}">
+          <article class="tarjeta-receta">
+            <a href="recipe-detail.html?id=${receta.id}" class="tarjeta-imagen">
+              <img src="${imgUrl}"
+                   onerror="this.src='img/plato.png'"
+                   alt="${escapeHtml(receta.title)}"
+                   loading="lazy">
+            </a>
 
-                  <p class="card-text text-muted small" style="font-size: 0.85rem;">
-                    ${escapeHtml(shortDesc)}
-                  </p>
+            <div class="tarjeta-cuerpo">
+              <span class="tarjeta-categoria">${escapeHtml(categoryName)}</span>
+              <h2 class="tarjeta-titulo">
+                <a href="recipe-detail.html?id=${receta.id}">${escapeHtml(receta.title)}</a>
+              </h2>
+              <p class="tarjeta-descripcion">${escapeHtml(shortDesc)}</p>
+              <p class="tarjeta-datos">${receta.preparationTime} min · ${escapeHtml(difficultyText)}</p>
 
-                  <div class="d-flex flex-column gap-1 text-secondary small mt-2">
-                    <span>
-                      <img src="img/temporizador.png" alt="Tiempo" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
-                      ${receta.preparationTime} min
-                    </span>
-
-                    <span>
-                      <img src="img/dificil.png" alt="Dificultad" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
-                      Dificultad: ${escapeHtml(difficultyText)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-5 d-flex align-items-center justify-content-center p-2">
-                <img src="${imgUrl}"
-                     onerror="this.src='img/plato.png'"
-                     class="img-fluid rounded-2"
-                     alt="${escapeHtml(receta.title)}"
-                     style="height: 160px; width: 160px; object-fit: cover;">
+              <!-- Acciones: planificar, editar y borrar -->
+              <div class="tarjeta-acciones">
+                <button type="button" class="enlace-accion btn-add-plan" data-recipe-id="${receta.id}">+ Planificar</button>
+                <a href="recipe-form.html?id=${receta.id}" class="enlace-accion">Editar</a>
+                <button type="button" class="enlace-accion enlace-borrar" onclick="deleteRecipe(${receta.id})">Borrar</button>
               </div>
             </div>
-
-            <!-- PIE DE TARJETA: BOTONES DE EDICIÓN Y BORRADO -->
-            <div class="card-footer bg-transparent border-top d-flex justify-content-between align-items-center py-2">
-              <div class="d-flex gap-2">
-                <a href="recipe-form.html?id=${receta.id}" class="btn btn-card" title="Editar receta">
-                  Editar
-                </a>
-
-                <button type="button"
-                        class="btn btn-card"
-                        onclick="deleteRecipe(${receta.id})"
-                        title="Eliminar receta">
-                  Borrar
-                </button>
-              </div>
-
-              <button type="button" class="btn btn-card btn-add-plan" data-recipe-id="${receta.id}" title="Añadir al planificador">
-                <img src="img/mas.png" alt="" class="me-1" style="width: 12px; height: 12px; object-fit: contain;">
-                Planificar
-              </button>
-            </div>
-          </div>
+          </article>
         </div>
       `;
         })
