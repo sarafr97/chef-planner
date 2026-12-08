@@ -33,53 +33,38 @@ function renderAuthNav() {
     const user = getCurrentUser();
 
     if (user) {
+        // Con sesión: enlaces al planificador y a la lista de la compra, y menú del usuario
         container.innerHTML = `
-      <div class="dropdown">
-        <button class="btn btn-login dropdown-toggle d-inline-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-          <img src="img/usuario.png" alt="Usuario" class="me-2" style="width: 20px; height: 20px; object-fit: contain;">
-          Hola, ${escapeHtml(user.name)}
-        </button>
+      <div class="d-flex flex-column flex-md-row align-items-md-center gap-2 gap-md-4">
+        <a class="nav-link" href="meal-planner.html">Planificador</a>
+        <a class="nav-link" href="shopping-list.html">Lista de la compra</a>
 
-        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="background-color: #FFFFFC;">
-          <li>
-            <a class="dropdown-item py-2 fw-semibold" href="recipe-form.html" style="color: #332312;">
-              <img src="img/mas.png" alt="Crear" class="me-2" style="width: 15px; height: 15px;">
-              Nueva receta
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item py-2 fw-semibold" href="my-recipes.html" style="color: #332312;">
-              <img src="img/mis_recetas.png" alt="Recetas" class="me-2" style="width: 15px; height: 15px;">
-              Mis recetas
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item py-2 fw-semibold" href="meal-planner.html" style="color: #332312;">
-              Planificador semanal
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item py-2 fw-semibold" href="shopping-list.html" style="color: #332312;">
-              Lista de la compra
-            </a>
-          </li>
-          <li><hr class="dropdown-divider"></li>
-          <li>
-            <button class="dropdown-item py-2 fw-bold" type="button" onclick="logout()">
-              <img src="img/cerrar_sesion.png" alt="Cerrar sesión" class="me-2" style="width: 15px; height: 15px;">
-              Cerrar sesión
-            </button>
-          </li>
-        </ul>
+        <div class="dropdown">
+          <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Hola, ${escapeHtml(user.name)}
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow mt-2 menu-usuario">
+            <li><a class="dropdown-item" href="recipe-form.html">Nueva receta</a></li>
+            <li><a class="dropdown-item" href="my-recipes.html">Mis recetas</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item d-flex align-items-center" type="button" onclick="logout()">
+                <img src="img/cerrar_sesion.png" alt="" class="me-2" style="width: 15px; height: 15px;">
+                Cerrar sesión
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     `;
     } else {
-        // Si es visitante, pintamos tu botón de login
+        // Sin sesión: registro e inicio de sesión
         container.innerHTML = `
-      <a href="login.html" class="btn d-inline-flex align-items-center btn-login">
-        <img src="img/usuario.png" alt="Login" class="me-2" style="width: 20px; height: 20px; object-fit: contain;">
-        login
-      </a>
+      <div class="d-flex flex-column flex-md-row align-items-md-center gap-2 gap-md-4">
+        <a class="nav-link" href="register.html">Registrarse</a>
+        <a href="login.html" class="btn btn-principal">Iniciar sesión</a>
+      </div>
     `;
     }
 }
@@ -91,5 +76,21 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+// Buscador de la cabecera en las páginas que no son el catálogo:
+// al pulsar Enter lleva al catálogo con la búsqueda hecha
+function initNavSearch() {
+    const form = document.getElementById("nav-search-form");
+    if (!form) return;
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("nav-search-input").value.trim();
+        window.location.href = q ? `index.html?q=${encodeURIComponent(q)}` : "index.html";
+    });
+}
+
 // Se ejecuta automáticamente en cuanto carga cualquier HTML que incluya auth.js
-document.addEventListener("DOMContentLoaded", renderAuthNav);
+document.addEventListener("DOMContentLoaded", () => {
+    renderAuthNav();
+    initNavSearch();
+});

@@ -80,61 +80,39 @@ async function loadRecipes() {
         grid.innerHTML = recipes
             .map((receta) => {
                 const desc = receta.description || "";
-                const shortDesc = desc.length > 60 ? desc.substring(0, 60) + "..." : desc;
-                // Si tiene imagen en BD usamos tu endpoint dedicado; si no, tu imagen por defecto
+                const shortDesc = desc.length > 80 ? desc.substring(0, 80) + "..." : desc;
+                // Si tiene imagen en BD usamos el endpoint de la imagen; si no, la imagen por defecto
                 const imgUrl = receta.hasImage ? `/api/recipes/${receta.id}/image` : "img/plato.png";
                 // difficulty es opcional en RecipeRequest, por eso puede llegar null
                 const difficultyText = DIFFICULTY_LABELS[receta.difficulty] || "Sin indicar";
+                const categoryName = receta.category ? receta.category.name : "";
 
                 return `
-          <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card h-100 shadow-sm overflow-hidden">
-              <div class="row g-0 h-100">
-                <div class="col-7 d-flex flex-column justify-content-between">
-                  <div class="card-body p-3">
-                    <h5 class="card-title">
-                      <a href="recipe-detail.html?id=${receta.id}" class="text-decoration-none titulo">
-                        ${escapeHtml(receta.title)}
-                      </a>
-                    </h5>
+          <div class="col-sm-6 col-xl-4 mb-5">
+            <article class="tarjeta-receta">
+              <a href="recipe-detail.html?id=${receta.id}" class="tarjeta-imagen">
+                <img src="${imgUrl}"
+                     onerror="this.src='img/plato.png'"
+                     alt="${escapeHtml(receta.title)}"
+                     loading="lazy">
+              </a>
 
-                    <p class="card-text text-muted small" style="font-size: 0.85rem;">
-                      ${escapeHtml(shortDesc)}
-                    </p>
-
-                    <div class="d-flex flex-column gap-1 text-secondary small mt-2">
-                      <span>
-                        <img src="img/temporizador.png" alt="Tiempo" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
-                        ${receta.preparationTime} min
-                      </span>
-
-                      <span>
-                        <img src="img/dificil.png" alt="Dificultad" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
-                        Dificultad: ${escapeHtml(difficultyText)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-5 d-flex align-items-center justify-content-center p-2">
-                  <img src="${imgUrl}"
-                       onerror="this.src='img/plato.png'"
-                       class="img-fluid rounded-2"
-                       alt="${escapeHtml(receta.title)}"
-                       style="height: 160px; width: 160px; object-fit: cover;">
-                </div>
-              </div>
-
-              <div class="card-footer bg-transparent text-muted small d-flex justify-content-between align-items-center py-2">
+              <div class="tarjeta-cuerpo">
+                <span class="tarjeta-categoria">${escapeHtml(categoryName)}</span>
+                <h2 class="tarjeta-titulo">
+                  <a href="recipe-detail.html?id=${receta.id}">${escapeHtml(receta.title)}</a>
+                </h2>
+                <p class="tarjeta-descripcion">${escapeHtml(shortDesc)}</p>
+                <p class="tarjeta-datos">
+                  ${receta.preparationTime} min · ${escapeHtml(difficultyText)} · ${escapeHtml(receta.authorName)}
+                </p>
                 ${canPlan ? `
-                  <button type="button" class="btn btn-card btn-sm btn-add-plan" data-recipe-id="${receta.id}" title="Añadir al planificador">
-                    <img src="img/mas.png" alt="" class="me-1" style="width: 12px; height: 12px; object-fit: contain;">
-                    Planificar
-                  </button>
-                ` : "<span></span>"}
-                <span>Subido por: ${escapeHtml(receta.authorName)}</span>
+                  <div class="tarjeta-acciones">
+                    <button type="button" class="enlace-accion btn-add-plan" data-recipe-id="${receta.id}">+ Planificar</button>
+                  </div>
+                ` : ""}
               </div>
-            </div>
+            </article>
           </div>
         `;
             })
