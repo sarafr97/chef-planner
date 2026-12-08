@@ -3,63 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión - Chef Planner</title>
+    <title>Iniciar sesión - Chef Planner</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 </head>
 <body class="body">
 
-    <!-- Barra de navegación superior -->
-    <div class="container">
-        <nav class="navbar navbar-expand-md mt-4 rounded-2 navbar-estilo">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">Chef Planner</a>
-                <a href="index.html" class="btn btn-sm">Volver al inicio</a>
-            </div>
-        </nav>
-    </div>
+<div class="container">
+    <!-- Barra de navegación: logo, buscador y menú de usuario (igual en todas las páginas) -->
+    <nav class="navbar navbar-expand-md mt-4 navbar-estilo">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Chef Planner</a>
 
-    <!-- Formulario de Login -->
-    <div class="container my-5">
-        <div class="row justify-content-center">
-            <div class="col-md-5">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-                <div class="carta-receta p-4">
-                    <h2 class="text-center mb-4 fw-bold titulo">Iniciar Sesión</h2>
+            <div class="collapse navbar-collapse gap-3" id="navbarNav">
+                <!-- BUSCADOR: se busca al pulsar Enter -->
+                <form class="buscador-pill" role="search" id="nav-search-form">
+                    <input class="buscador-pill-input"
+                           type="search"
+                           id="nav-search-input"
+                           placeholder="Busca una receta..."
+                           aria-label="Buscar recetas"
+                           autocomplete="off">
+                </form>
 
-                    <!-- Contenedor de mensajes de error o éxito -->
-                    <div id="auth-alert"></div>
-
-                    <!-- Formulario de login -->
-                    <form id="login-form" novalidate>
-
-                        <div class="mb-3">
-                            <label for="email" class="form-label fw-bold" style="color: #332312;">Correo electrónico</label>
-                            <input type="email" id="email" name="email" class="form-control buscador" required placeholder="ejemplo@correo.com">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="password" class="form-label fw-bold" style="color: #332312;">Contraseña</label>
-                            <input type="password" id="password" name="password" class="form-control buscador" required placeholder="Tu contraseña">
-                        </div>
-
-                        <button type="submit" class="btn w-100 py-2 mt-3 fw-bold">Entrar</button>
-                    </form>
-
-                    <hr class="my-4" style="border-color: #736558;">
-
-                    <p class="text-center mb-0 text-muted small">
-                        ¿No tienes una cuenta aún? <a href="register.html" class="fw-bold" style="color: #736558; text-decoration: none;">Regístrate aquí</a>
-                    </p>
-
-                </div>
+                <!-- BLOQUE DINÁMICO DE AUTENTICACIÓN (lo rellena auth.js) -->
+                <div id="auth-nav-container"></div>
             </div>
         </div>
-    </div>
+    </nav>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/login.js"></script>
+<!-- Formulario de inicio de sesión -->
+<div class="container my-5">
+    <div class="formulario-acceso">
+        <h1 class="text-center mb-4">Iniciar sesión</h1>
+
+        <!-- Contenedor de mensajes de error o éxito -->
+        <div id="auth-alert"></div>
+
+        <form id="login-form" novalidate>
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" id="email" name="email" class="form-control buscador" required placeholder="ejemplo@correo.com">
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" id="password" name="password" class="form-control buscador" required placeholder="Tu contraseña">
+            </div>
+
+            <button type="submit" class="btn btn-principal w-100 mt-3">Entrar</button>
+        </form>
+
+        <p class="text-center mt-4 mb-0 small text-muted">
+            ¿No tienes una cuenta aún? <a href="register.html" class="enlace-texto">Regístrate aquí</a>
+        </p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/login.js"></script>
 </body>
 </html>

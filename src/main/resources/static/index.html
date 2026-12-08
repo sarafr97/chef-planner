@@ -11,57 +11,65 @@
 
 <body class="body">
 <div class="container">
-    <!-- Primera barra de navegación -->
-    <nav class="navbar navbar-expand-md mt-4 rounded-2 navbar-estilo">
+    <!-- Barra de navegación: logo, buscador y menú de usuario -->
+    <nav class="navbar navbar-expand-md mt-4 navbar-estilo">
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">Chef Planner</a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse justify-content-end gap-3" id="navbarNav">
-                <!-- BLOQUE DINÁMICO DE AUTENTICACIÓN (lo rellena auth.js) -->
-                <div id="auth-nav-container"></div>
-
-                <!-- BUSCADOR -->
-                <form class="d-flex" role="search" id="search-form">
-                    <input class="form-control me-2 buscador"
+            <div class="collapse navbar-collapse gap-3" id="navbarNav">
+                <!-- BUSCADOR: se busca al pulsar Enter -->
+                <form class="buscador-pill" role="search" id="search-form">
+                    <input class="buscador-pill-input"
                            type="search"
                            id="search-input"
                            name="buscar"
-                           placeholder="Buscar recetas..."
-                           aria-label="Search"
+                           placeholder="Busca una receta..."
+                           aria-label="Buscar recetas"
                            autocomplete="off">
-                    <button class="btn" type="submit">Buscar</button>
                 </form>
+
+                <!-- BLOQUE DINÁMICO DE AUTENTICACIÓN (lo rellena auth.js) -->
+                <div id="auth-nav-container"></div>
             </div>
         </div>
     </nav>
 </div>
 
-<!-- Segunda barra de navegación  -->
-<nav class="subnav-categorias">
-    <div class="container d-flex justify-content-center flex-wrap" id="categories-nav">
-        <a href="#" class="cat-link active" data-category-id="">Todas</a>
-    </div>
-</nav>
-
-<!-- CONTENEDOR PRINCIPAL CON TODAS LAS RECETAS -->
+<!-- CONTENEDOR PRINCIPAL -->
 <div class="container my-5">
-    <h1 class="text-center mb-4 titulo">Nuestras recetas</h1>
+    <!-- Frase de presentación -->
+    <section class="hero">
+        <h1>Cocina rico,<br><span>planifica fácil.</span></h1>
+        <p>Recetas de la comunidad, tu menú semanal y la lista de la compra al momento y sin complicaciones.</p>
+    </section>
 
-    <div id="alert-container"></div>
+    <div class="row">
+        <!-- Categorías en columna lateral (en móvil, fila horizontal) -->
+        <aside class="col-md-3 col-lg-2">
+            <nav class="nav-categorias" id="categories-nav" aria-label="Categorías">
+                <a href="#" class="cat-link active" data-category-id="">Todas</a>
+            </nav>
+        </aside>
 
-    <!-- Grid de tarjetas de recetas-->
-    <div class="row" id="recipes-grid">
-        <div class="col-12 text-center">
-            <p class="text-muted">Cargando recetas...</p>
+        <div class="col-md-9 col-lg-10">
+            <div id="alert-container"></div>
+
+            <!-- Grid de tarjetas de recetas -->
+            <div class="row" id="recipes-grid">
+                <div class="col-12 text-center">
+                    <p class="text-muted">Cargando recetas...</p>
+                </div>
+            </div>
+
+            <!-- Paginación: la rellena recipes.js -->
+            <nav class="d-flex justify-content-center align-items-center gap-3 mt-2" id="pagination" aria-label="Paginación del catálogo"></nav>
         </div>
     </div>
-
-    <!-- Paginación: la rellena recipes.js -->
-    <nav class="d-flex justify-content-center align-items-center gap-3 mt-2" id="pagination" aria-label="Paginación del catálogo"></nav>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

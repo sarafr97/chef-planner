@@ -9,42 +9,53 @@
 </head>
 <body class="body">
 
-<!-- Primera barra de navegación -->
 <div class="container">
-    <nav class="navbar navbar-expand-md mt-4 rounded-2 navbar-estilo">
+    <!-- Barra de navegación: logo, buscador y menú de usuario (igual en todas las páginas) -->
+    <nav class="navbar navbar-expand-md mt-4 navbar-estilo">
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">Chef Planner</a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse justify-content-end gap-3" id="navbarNav">
-                <div id="auth-nav-container"></div>
-
-                <form class="d-flex" role="search" id="nav-search-form">
-                    <input class="form-control me-2 buscador" type="search" id="nav-search-input" placeholder="Buscar..." aria-label="Search" autocomplete="off">
-                    <button class="btn" type="submit">Buscar</button>
+            <div class="collapse navbar-collapse gap-3" id="navbarNav">
+                <!-- BUSCADOR: se busca al pulsar Enter -->
+                <form class="buscador-pill" role="search" id="nav-search-form">
+                    <input class="buscador-pill-input"
+                           type="search"
+                           id="nav-search-input"
+                           placeholder="Busca una receta..."
+                           aria-label="Buscar recetas"
+                           autocomplete="off">
                 </form>
+
+                <!-- BLOQUE DINÁMICO DE AUTENTICACIÓN (lo rellena auth.js) -->
+                <div id="auth-nav-container"></div>
             </div>
         </div>
     </nav>
 </div>
 
-<!-- Segunda barra de navegación -->
-<nav class="subnav-categorias">
-    <div class="container d-flex justify-content-center flex-wrap" id="categories-nav">
-        <a href="index.html" class="cat-link">Todas</a>
-    </div>
-</nav>
-
 <!-- CONTENEDOR PRINCIPAL -->
 <div class="container my-5">
-    <div id="alert-container"></div>
+    <div class="row">
+        <!-- Categorías en columna lateral: llevan al catálogo filtrado (en móvil, fila horizontal) -->
+        <aside class="col-md-3 col-lg-2">
+            <nav class="nav-categorias" id="categories-nav" aria-label="Categorías">
+                <a href="index.html" class="cat-link">Todas</a>
+            </nav>
+        </aside>
 
-    <div class="row justify-content-center" id="recipe-detail-container">
-        <div class="col-12 text-center">
-            <p class="text-muted">Cargando receta...</p>
+        <div class="col-md-9 col-lg-10">
+            <div id="alert-container"></div>
+
+            <div class="row g-5" id="recipe-detail-container">
+                <div class="col-12 text-center">
+                    <p class="text-muted">Cargando receta...</p>
+                </div>
+            </div>
         </div>
     </div>
 </div>

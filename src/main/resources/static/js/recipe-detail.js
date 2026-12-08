@@ -4,6 +4,7 @@ const DIFFICULTY_LABELS = {
     HARD: "Difícil",
 };
 
+// Barra lateral de categorías: cada una lleva al catálogo filtrado por ella
 async function loadCategoriesBar() {
     const nav = document.getElementById("categories-nav");
     if (!nav) return;
@@ -50,76 +51,48 @@ async function loadRecipeDetail() {
 
         const ingredientsHtml = receta.ingredients
             .map((ing) => `
-              <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-bottom" style="border-color: #736558 !important;">
-                <span> ▹ ${escapeHtml(ing.name)}</span>
-                <span class="fw-bold">${formatAmount(ing.quantity, ing.unit)}</span>
+              <li>
+                <span>${escapeHtml(ing.name)}</span>
+                <span class="fw-semibold">${formatAmount(ing.quantity, ing.unit)}</span>
               </li>
             `)
             .join("");
 
         container.innerHTML = `
-      <!-- CONTENEDOR DE LA IMAGEN -->
-      <div class="col-lg-4 my-5 text-center">
+      <!-- IMAGEN -->
+      <div class="col-lg-5">
         <img src="${imgUrl}"
              onerror="this.src='img/plato.png'"
-             class="img-fluid rounded-2 shadow-sm"
-             alt="${escapeHtml(receta.title)}"
-             style="height: 300px; width: 300px; object-fit: cover;">
+             class="detalle-imagen"
+             alt="${escapeHtml(receta.title)}">
       </div>
 
-      <!-- CONTENEDOR DE LA RECETA -->
-      <div class="col-lg-8">
-        <div class="carta-receta">
-          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
-            <span class="badge etiqueta-categoria">${escapeHtml(receta.category.name)}</span>
-            <div class="d-flex gap-2">
-              ${canPlan ? `<button type="button" class="btn btn-card" id="add-to-plan-btn">+ Planificar</button>` : ""}
-              ${canManage ? `
-                <a href="recipe-form.html?id=${receta.id}" class="btn btn-card">Editar</a>
-                <button type="button" class="btn btn-card" id="delete-recipe-btn">Borrar</button>
-              ` : ""}
-            </div>
-          </div>
+      <!-- DATOS DE LA RECETA -->
+      <div class="col-lg-7">
+        <span class="tarjeta-categoria">${escapeHtml(receta.category.name)}</span>
+        <h1 class="detalle-titulo">${escapeHtml(receta.title)}</h1>
 
-          <h1 class="display-5 fw-bold mb-3 titulo">${escapeHtml(receta.title)}</h1>
+        <p class="tarjeta-datos">
+          ${receta.preparationTime} min · ${escapeHtml(difficultyText)} · ${receta.servings} raciones · Por ${escapeHtml(receta.author.name)}
+        </p>
 
-          <p class="text-muted mb-4">
-            Subido por: <strong>${escapeHtml(receta.author.name)}</strong>
-          </p>
-
-          <div class="d-flex flex-wrap gap-4 pb-2 mb-4" style="max-width: fit-content;">
-            <span>
-              <img src="img/temporizador.png" alt="Tiempo" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
-              Tiempo: ${receta.preparationTime} mins
-            </span>
-
-            <span>
-              <img src="img/dificil.png" alt="Dificultad" class="me-2" style="width: 15px; height: 15px; object-fit: contain;">
-              Dificultad: ${escapeHtml(difficultyText)}
-            </span>
-
-            <span>Raciones: ${receta.servings}</span>
-          </div>
-
-          <h4 class="mt-4 mb-3 fw-bold titulo">Sobre este plato</h4>
-          <p class="lead" style="color: #554332; white-space: pre-line;">
-            ${escapeHtml(receta.description || "Sin descripción.")}
-          </p>
-
-          <hr class="my-4" style="border-color: #736558;">
-
-          <h4 class="mb-3 fw-bold titulo">Ingredientes necesarios</h4>
-          <ul class="list-group list-group-flush mb-4" style="max-width: 500px;">
-            ${ingredientsHtml}
-          </ul>
-
-          <hr class="my-4" style="border-color: #736558;">
-
-          <h4 class="mb-3 fw-bold titulo">Pasos de preparación</h4>
-          <p style="white-space: pre-line; line-height: 1.8; color: #332312;">
-            ${escapeHtml(receta.steps)}
-          </p>
+        <div class="tarjeta-acciones mb-4">
+          ${canPlan ? `<button type="button" class="enlace-accion" id="add-to-plan-btn">+ Planificar</button>` : ""}
+          ${canManage ? `
+            <a href="recipe-form.html?id=${receta.id}" class="enlace-accion">Editar</a>
+            <button type="button" class="enlace-accion enlace-borrar" id="delete-recipe-btn">Borrar</button>
+          ` : ""}
         </div>
+
+        <p class="detalle-descripcion">${escapeHtml(receta.description || "Sin descripción.")}</p>
+
+        <h2 class="detalle-seccion">Ingredientes</h2>
+        <ul class="lista-ingredientes">
+          ${ingredientsHtml}
+        </ul>
+
+        <h2 class="detalle-seccion">Preparación</h2>
+        <p class="detalle-pasos">${escapeHtml(receta.steps)}</p>
       </div>
     `;
 
@@ -166,15 +139,6 @@ document.addEventListener("DOMContentLoaded", () => {
             alertContainer.innerHTML = `<div class="text-center mensaje-exito mb-4" role="alert">${escapeHtml(flashMsg)}</div>`;
         }
         sessionStorage.removeItem("gc_flash_success");
-    }
-
-    const navSearchForm = document.getElementById("nav-search-form");
-    if (navSearchForm) {
-        navSearchForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const q = document.getElementById("nav-search-input").value.trim();
-            window.location.href = q ? `index.html?q=${encodeURIComponent(q)}` : "index.html";
-        });
     }
 
     loadCategoriesBar();
