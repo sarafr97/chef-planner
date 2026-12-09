@@ -77,6 +77,10 @@ function renderGrid() {
 
 // --- Quitar una receta del plan ---
 async function deleteEntry(entryId) {
+    const entry = currentPlan.entries.find((e) => e.id === entryId);
+    const confirmed = await confirmAction(`Vas a quitar "${entry.recipe.title}" del planificador.`, "Quitar");
+    if (!confirmed) return;
+
     try {
         await apiRequest(`/meal-plan-entries/${entryId}`, { method: "DELETE" });
         // Como en my-recipes: quitamos la entrada del estado y repintamos,

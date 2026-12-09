@@ -106,9 +106,8 @@ async function loadRecipeDetail() {
         const deleteBtn = document.getElementById("delete-recipe-btn");
         if (deleteBtn) {
             deleteBtn.addEventListener("click", async () => {
-                if (!confirm("¿Estás segura de que quieres eliminar esta receta? No se podrá recuperar.")) {
-                    return;
-                }
+                const confirmed = await confirmAction(`Vas a eliminar "${receta.title}". No se podrá recuperar.`);
+                if (!confirmed) return;
                 try {
                     await apiRequest(`/recipes/${receta.id}`, { method: "DELETE" });
                     sessionStorage.setItem("gc_flash_success", "Receta eliminada correctamente.");

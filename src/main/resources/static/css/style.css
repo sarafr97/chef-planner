@@ -176,6 +176,24 @@ a.cat-link {
     color: var(--color-superficie);
 }
 
+/* Botón de acciones destructivas (borrar, quitar) en el modal de confirmación */
+.btn.btn-peligro {
+    background-color: var(--color-error-claro);
+    color: var(--color-error);
+}
+
+.btn.btn-peligro:hover {
+    background-color: var(--color-error);
+    color: var(--color-superficie);
+}
+
+/* Ventana de confirmación con el estilo de la web */
+.modal-confirmacion {
+    background-color: var(--color-fondo);
+    border: 0;
+    border-radius: 16px;
+}
+
 
 /* =========================================================
    5. FORMULARIOS
