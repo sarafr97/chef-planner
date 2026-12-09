@@ -610,6 +610,10 @@ a.cat-link.active {
     border-radius: 0;
     padding: 14px 0;
     color: var(--color-texto);
+
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.85rem;
 }
 
 /* Casilla redonda */
@@ -639,23 +643,7 @@ a.cat-link.active {
 
 
 /* =========================================================
-   13. ESTILOS DE BOOTSTRAP QUE SIGUEN EN USO
-   ========================================================= */
-.card {
-    background-color: var(--color-superficie);
-    border-color: var(--color-borde);
-    color: var(--color-texto);
-    padding: 20px;
-}
-
-span.badge.etiqueta-categoria {
-    background-color: var(--color-secundario-claro) !important;
-    color: var(--color-secundario) !important;
-}
-
-
-/* =========================================================
-   14. MÓVIL
+   13. MÓVIL
    ========================================================= */
 @media (max-width: 767.98px) {
     /* Categorías en una sola fila que se desplaza en horizontal */

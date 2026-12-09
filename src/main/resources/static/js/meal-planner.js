@@ -121,12 +121,5 @@ document.addEventListener("DOMContentLoaded", () => {
         if (removeBtn) deleteEntry(Number(removeBtn.dataset.entryId));
     });
 
-    // El buscador de la barra lleva al catálogo
-    document.getElementById("nav-search-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = document.getElementById("nav-search-input").value.trim();
-        window.location.href = q ? `index.html?q=${encodeURIComponent(q)}` : "index.html";
-    });
-
     loadWeek();
 });
