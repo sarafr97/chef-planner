@@ -146,28 +146,17 @@ function updateRemoveButtonsState() {
     });
 }
 
-// Carga las categorías tanto en la barra superior como en el <select> del formulario
+// Carga las categorías en el <select> del formulario
 async function loadCategories() {
-    const nav = document.getElementById("categories-nav");
     const select = document.getElementById("categoryId");
 
     try {
         const categories = await apiRequest("/categories");
         categories.forEach((cat) => {
-            if (nav) {
-                const link = document.createElement("a");
-                link.href = `index.html?categoryId=${cat.id}`;
-                link.className = "cat-link";
-                link.textContent = cat.name;
-                nav.appendChild(link);
-            }
-
-            if (select) {
-                const option = document.createElement("option");
-                option.value = cat.id;
-                option.textContent = cat.name;
-                select.appendChild(option);
-            }
+            const option = document.createElement("option");
+            option.value = cat.id;
+            option.textContent = cat.name;
+            select.appendChild(option);
         });
     } catch (err) {
         showFormAlert("Error cargando las categorías: " + err.message);
@@ -203,9 +192,9 @@ async function loadRecipeForEdit(id) {
 
         const actions = document.getElementById("form-actions");
         actions.innerHTML = `
-      <button type="submit" id="submit-btn" class="btn py-2 px-5 mt-3 fw-bold">Guardar cambios</button>
-      <a href="my-recipes.html" class="btn btn-secondary py-2 px-4 mt-3 ms-2">Cancelar</a>
-    `;
+            <button type="submit" id="submit-btn" class="btn btn-principal px-5 mt-3">Guardar cambios</button>
+            <a href="my-recipes.html" class="btn px-4 mt-3 ms-2">Cancelar</a>
+        `;
 
         // Rellenamos las filas de ingredientes
         const contenedor = document.getElementById("contenedor-ingredientes");
@@ -230,15 +219,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     createErrorSlots();
     document.getElementById("recipe-form").addEventListener("input", clearErrorOnEdit);
     document.getElementById("recipe-form").addEventListener("change", clearErrorOnEdit);
-
-    const navSearchForm = document.getElementById("nav-search-form");
-    if (navSearchForm) {
-        navSearchForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const q = document.getElementById("nav-search-input").value.trim();
-            window.location.href = q ? `index.html?q=${encodeURIComponent(q)}` : "index.html";
-        });
-    }
 
     // Botón añadir fila de ingrediente
     document.getElementById("btn-add-ingrediente").addEventListener("click", () => {

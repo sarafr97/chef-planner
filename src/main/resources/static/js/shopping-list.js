@@ -170,11 +170,5 @@ document.addEventListener("DOMContentLoaded", () => {
         renderList();
     });
 
-    document.getElementById("nav-search-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = document.getElementById("nav-search-input").value.trim();
-        window.location.href = q ? `index.html?q=${encodeURIComponent(q)}` : "index.html";
-    });
-
     loadShoppingList();
 });

@@ -77,6 +77,10 @@ function renderGrid() {
 
 // --- Quitar una receta del plan ---
 async function deleteEntry(entryId) {
+    const entry = currentPlan.entries.find((e) => e.id === entryId);
+    const confirmed = await confirmAction(`Vas a quitar "${entry.recipe.title}" del planificador.`, "Quitar");
+    if (!confirmed) return;
+
     try {
         await apiRequest(`/meal-plan-entries/${entryId}`, { method: "DELETE" });
         // Como en my-recipes: quitamos la entrada del estado y repintamos,
@@ -119,13 +123,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("planner-table").addEventListener("click", (e) => {
         const removeBtn = e.target.closest(".btn-quitar");
         if (removeBtn) deleteEntry(Number(removeBtn.dataset.entryId));
-    });
-
-    // El buscador de la barra lleva al catálogo
-    document.getElementById("nav-search-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = document.getElementById("nav-search-input").value.trim();
-        window.location.href = q ? `index.html?q=${encodeURIComponent(q)}` : "index.html";
     });
 
     loadWeek();

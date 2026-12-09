@@ -110,9 +110,9 @@ function renderMyRecipes() {
 }
 
 async function deleteRecipe(id) {
-    if (!confirm("¿Estás segura de que quieres eliminar esta receta? No se podrá recuperar.")) {
-        return;
-    }
+    const receta = allMyRecipes.find((r) => r.id === id);
+    const confirmed = await confirmAction(`Vas a eliminar "${receta.title}". No se podrá recuperar.`);
+    if (!confirmed) return;
 
     try {
         await apiRequest(`/recipes/${id}`, { method: "DELETE" });
