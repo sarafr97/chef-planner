@@ -1,0 +1,13 @@
+# Plantilla de configuración local.
+# Copia este archivo como application-local.yaml (en esta misma carpeta)
+# y sustituye los valores entre corchetes. application-local.yaml está en
+# .gitignore y nunca debe subirse al repositorio.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://[servidor]/[base de datos]?sslmode=require
+    username: [usuario]
+    password: [contraseña]
+
+jwt:
+  secret: [clave en Base64 de al menos 32 bytes]
