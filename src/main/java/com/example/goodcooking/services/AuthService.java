@@ -22,16 +22,15 @@ import org.springframework.stereotype.Service;
 public class AuthService  {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
-    //Para transformar la contraseña en texto plano
+    //Para cifrar la contraseña con BCrypt antes de guardarla
     private final PasswordEncoder passwordEncoder;
     //El generador de tokens
     private final JwtService jwtService;
-    //Encargado de comprobar si el email y la contraseña introducidos en el login coinciden con lo que hay guardado en Neo
+    //Encargado de comprobar si el email y la contraseña introducidos en el login coinciden con lo que hay guardado en Neon
     private final AuthenticationManager authenticationManager;
 
 
     //POST /api/auth/register (crear cuenta)
-
     public UserAuthResponse register(UserRegisterRequest userRegisterRequest){
         String normalizedEmail = userRegisterRequest.email().trim().toLowerCase();
 

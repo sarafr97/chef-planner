@@ -21,13 +21,11 @@ public class MealPlanRecipe {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    //Relación N:1 con MealPlan
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "meal_plan_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private MealPlan mealPlan;
 
-    //Relación N:1 con Recipes
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "recipe_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
