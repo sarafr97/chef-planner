@@ -23,7 +23,6 @@ public class MealPlan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    //Relación N:1 con User
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -32,7 +31,7 @@ public class MealPlan {
     @Column(name = "week_start", nullable = false)
     private LocalDate weekStart;
 
-    // Relación para gestionar los ingredientes y cantidades de la receta
+    // Recetas planificadas en esta semana (día y franja de cada una)
     @OneToMany(mappedBy = "mealPlan", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MealPlanRecipe> mealPlanRecipes = new ArrayList<>();
 }
