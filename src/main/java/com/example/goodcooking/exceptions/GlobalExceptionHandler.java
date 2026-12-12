@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-    //Excepción para cuando fallan las validaciones en el DTO
+    //Excepción para cuando fallan las validaciones en el DTO (400)
     @Override
     protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         ProblemDetail detail = createProblemDetail(HttpStatus.BAD_REQUEST);
@@ -39,7 +39,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.badRequest().body(detail);
     }
 
-    // Excepción para cuando Jackson no puede leer/deserializar el JSON recibido
+    // Excepción para cuando Jackson no puede leer/deserializar el JSON recibido (400)
     @Override
     protected @Nullable ResponseEntity<Object> handleHttpMessageNotReadable(
             org.springframework.http.converter.HttpMessageNotReadableException ex,

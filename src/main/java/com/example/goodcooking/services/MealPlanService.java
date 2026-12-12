@@ -14,7 +14,8 @@ import com.example.goodcooking.repository.MealPlanRepository;
 import com.example.goodcooking.repository.RecipeRepository;
 import com.example.goodcooking.repository.ShoppingListItemProjection;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.access.AccessDeniedException;
+import com.example.goodcooking.exceptions.BusinessException;
+import com.example.goodcooking.exceptions.ForbiddenException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,7 +36,7 @@ public class MealPlanService {
     @Transactional
     public MealPlanResponse getOrCreateMealPlan(LocalDate requestedDate) {
         if (requestedDate == null) {
-            throw new IllegalArgumentException("La fecha de inicio de semana (weekStart) es obligatoria");
+            throw new BusinessException("La fecha de inicio de semana (weekStart) es obligatoria");
         }
 
         // Normaliza cualquier día de la semana al lunes correspondiente
@@ -121,7 +122,7 @@ public class MealPlanService {
     private void checkPlanOwner(MealPlan mealPlan) {
         User currentUser = userService.getAuthenticatedUser();
         if (!mealPlan.getUser().getId().equals(currentUser.getId())) {
-            throw new AccessDeniedException("No tienes permiso para acceder o modificar este planificador");
+            throw new ForbiddenException("No tienes permiso para acceder o modificar este planificador");
         }
     }
 

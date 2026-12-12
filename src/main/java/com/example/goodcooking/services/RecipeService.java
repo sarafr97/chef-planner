@@ -18,7 +18,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.security.access.AccessDeniedException;
+import com.example.goodcooking.exceptions.BusinessException;
+import com.example.goodcooking.exceptions.ForbiddenException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -42,7 +43,7 @@ public class RecipeService {
     //GET /api/recipes (catálogo de todas las recetas)
     public Page<RecipeSummaryResponse> getAllRecipes(Long categoryId, String q, int page, int size) {
         if (page < 0 || size <= 0) {
-            throw new IllegalArgumentException("Los parámetros de paginación no son válidos");
+            throw new BusinessException("Los parámetros de paginación no son válidos");
         }
 
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
@@ -167,7 +168,7 @@ public class RecipeService {
         for (RecipeIngredientRequest item : ingredients) {
             String normalized = item.ingredientName().trim().toLowerCase();
             if (!seenNames.add(normalized)) {
-                throw new IllegalArgumentException("No se puede repetir el mismo ingrediente en la receta: " + item.ingredientName().trim());
+                throw new BusinessException("No se puede repetir el mismo ingrediente en la receta: " + item.ingredientName().trim());
             }
         }
     }
@@ -175,17 +176,17 @@ public class RecipeService {
     //Valida y guarda la foto en binario
     private void applyImage(Recipe recipe, MultipartFile image) {
         if (image.getSize() > MAX_IMAGE_SIZE) {
-            throw new IllegalArgumentException("La imagen no puede superar 10 MB");
+            throw new BusinessException("La imagen no puede superar 10 MB");
         }
         String contentType = image.getContentType();
         if (contentType == null || !ALLOWED_IMAGE_TYPES.contains(contentType)) {
-            throw new IllegalArgumentException("Formato de imagen no válido. Solo se permiten JPEG, PNG o WEBP");
+            throw new BusinessException("Formato de imagen no válido. Solo se permiten JPEG, PNG o WEBP");
         }
         try {
             recipe.setImageData(image.getBytes());
             recipe.setImageContentType(contentType);
         } catch (IOException e) {
-            throw new IllegalArgumentException("Error al procesar el archivo de imagen");
+            throw new BusinessException("Error al procesar el archivo de imagen");
         }
     }
 
@@ -212,7 +213,7 @@ public class RecipeService {
         boolean isAdmin = currentUser.getRole() == Role.ADMIN;
 
         if (!isAuthor && !isAdmin) {
-            throw new AccessDeniedException("No tienes permiso para modificar o eliminar esta receta");
+            throw new ForbiddenException("No tienes permiso para modificar o eliminar esta receta");
         }
     }
 
