@@ -34,7 +34,7 @@ async function apiRequest(endpoint, options = {}) {
     }
 
     const contentType = response.headers.get("content-type") || "";
-    // "json" cubre application/json y application/problem+json (los errores de tu backend)
+    // "json" cubre application/json y application/problem+json (los errores del backend)
     const data = contentType.includes("json")
         ? await response.json()
         : await response.text();

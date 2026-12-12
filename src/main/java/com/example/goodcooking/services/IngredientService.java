@@ -53,7 +53,6 @@ public class IngredientService {
 
     //PUT /api/ingredients/{id} (editar nombre y unidad por defecto)
     public IngredientResponse updateIngredient(Long id, IngredientRequest ingredientRequest){
-        //Comprobamos que exista
         Ingredient  ingredient= ingredientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ingrediente", id));
 
