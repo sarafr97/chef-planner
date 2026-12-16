@@ -60,7 +60,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Recursos estáticos (por si metes el frontend en resources/static)
+                        // Recursos estáticos (porque el frontend está en resources/static)
                         .requestMatchers("/", "/error", "/*.html", "/assets/**", "/js/**", "/css/**", "/img/**", "/fonts/**", "/favicon.ico").permitAll()
 
                         // Rutas públicas (Auth, Swagger y lectura pública de catálogo)
